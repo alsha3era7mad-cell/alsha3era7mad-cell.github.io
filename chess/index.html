@@ -209,6 +209,8 @@ body{padding-bottom:168px}
 @media(prefers-reduced-motion:reduce){.ring .kn{animation:none}.ring .go{transition:none}}
 .au{display:flex;gap:8px}.au button{flex:1;font-size:14px}.au1 p{margin:0 0 12px;color:var(--mute);font-size:15px}.au1 small{color:var(--mute)}
 small i{font-style:normal}
+.rp{background:none!important;border:0!important;color:var(--mute)!important;font-size:14px!important;min-height:40px}
+#rpD{width:min(100% - 24px,380px);border:0;border-radius:18px;padding:20px;background:#fff;color:var(--ink)}#rpD::backdrop{background:#14181f8c}#rpD h2{margin:0 0 10px;color:var(--ink);font:500 21px/1.2 Roboto,sans-serif}#rpF{display:grid;gap:8px}#rpF label{display:flex;align-items:center;gap:12px;min-height:44px;font-size:16px}#rpF input{width:20px;height:20px;accent-color:var(--blue)}#rpF button{min-height:48px}
 #acc{position:absolute;top:8px;right:max(4vw,16px);z-index:5;min-height:36px;padding:4px 14px;font-size:14px;background:none;border-color:transparent;color:var(--blue);font-weight:500}#acc.in{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:400;padding:2px 4px}#acc .av{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px}#acc span:last-child{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .home{padding-top:26px}
 .gate{display:grid;justify-items:center;gap:12px;text-align:center;padding:30px 20px}.gate svg{width:84px;height:84px;--g:#fff;--ps:var(--blue)}.gate h2{margin:0}.gate p{margin:0 0 6px;color:var(--mute);max-width:44ch}.gate button{width:100%;max-width:340px;min-height:50px}
@@ -505,6 +507,7 @@ body.lesson .play{width:min(100%,calc(100vh - 330px),720px)}
   <button type="button" id="auAp" hidden></button>
   <div class="auL"><button type="button" id="auSw"></button><button type="button" id="auFg">Forgot your password?</button></div>
 </dialog>
+<dialog id="rpD" aria-labelledby="rpH"><h2 id="rpH">Report opponent</h2><form id="rpF"><label><input type="radio" name="why" value="cheat" checked> Using a computer to play</label><label><input type="radio" name="why" value="name"> Offensive name</label><label><input type="radio" name="why" value="other"> Something else</label><button class="pri" type="submit">Send report</button><button type="button" id="rpX">Cancel</button></form></dialog>
 <dialog id="mm" aria-label="Find an opponent">
   <div id="mmA"><div class="mmh"><h2 id="mmH">Choose the time</h2><button type="button" data-m="x" aria-label="Close">✕</button></div>
     <div class="hgrid" id="mmG"></div>
@@ -1203,7 +1206,7 @@ function save(){
   if(G.fam)return null;
   if(G.pz){savePz();return null;}
   if(G.op){saveOp();return null;}
-  const d={id:G.id,mr:G.mr,opp:G.opp,net:G.net?{id:G.net.id}:undefined,rd:G.rd,und:G.und?1:0,lv:G.lv,human:G.human,flip:G.flip,tc:G.tc,cm:TC[CUSTOM][0]/60,ci:TC[CUSTOM][1],mv:G.hist.map(h=>[h.f,h.t,h.pr]),rs:G.over&&G.over.rs?1:0,ov:G.over?{t:G.over.t,d:G.over.d,win:!!G.over.win}:null,ch:G.ch,clk:{w:left('w'),b:left('b')}};
+  const d={id:G.id,mr:G.mr,opp:G.opp,net:G.net?{id:G.net.id,rated:G.net.rated}:undefined,rd:G.rd,und:G.und?1:0,lv:G.lv,human:G.human,flip:G.flip,tc:G.tc,cm:TC[CUSTOM][0]/60,ci:TC[CUSTOM][1],mv:G.hist.map(h=>[h.f,h.t,h.pr]),rs:G.over&&G.over.rs?1:0,ov:G.over?{t:G.over.t,d:G.over.d,win:!!G.over.win}:null,ch:G.ch,clk:{w:left('w'),b:left('b')}};
   try{localStorage.setItem('chess10',JSON.stringify(d));}catch(e){}
   keepGame(d);
   return d;
@@ -1213,7 +1216,7 @@ function load(d){
   const tc=d.tc===undefined?4:Math.min(TC.length-1,Math.max(0,d.tc|0));
   G=fresh(Math.min(MAXLV,Math.max(1,d.lv|0||3)),d.human==='b'?'b':'w',!!d.flip,tc);
   if(d.id)G.id=d.id;
-  G.rd=d.rd;G.mr=+d.mr||null;G.und=!!d.und;G.opp=d.opp&&d.opp.n?{n:String(d.opp.n).slice(0,30),r:+d.opp.r||0}:null;G.net=d.net&&d.net.id?{id:String(d.net.id)}:null;
+  G.rd=d.rd;G.mr=+d.mr||null;G.und=!!d.und;G.opp=d.opp&&d.opp.n?{n:String(d.opp.n).slice(0,30),r:+d.opp.r||0}:null;G.net=d.net&&d.net.id?{id:String(d.net.id),rated:!!d.net.rated}:null;
   for(const[f,t,pr]of(d.mv||[])){const m=G.leg.find(x=>x.f===f&&x.t===t&&x.pr===(pr||''));if(!m||G.over)break;apply(m,true);}
   const n=G.hist.length,num=v=>Number.isFinite(+v)?+v:0;
   if(Array.isArray(d.ch)&&d.ch.length>=n+1)G.ch=d.ch.slice(0,n+1).map(o=>({w:num(o&&o.w),b:num(o&&o.b)}));
@@ -1298,7 +1301,10 @@ function renderPlay(){
   if($('mFlag').disabled)$('mFlag').className='';
 }
 function menu(on){document.body.classList.toggle('mopen',on);$('mMenu').setAttribute('aria-expanded',on);}
+function report(){const g=G;$('rpD').showModal();$('rpF').onsubmit=e=>{e.preventDefault();const y=new FormData($('rpF')).get('why')||'cheat';$('rpD').close();rpc('chess_report',{p_id:g.net.id,p_why:y}).then(ok=>{if(!ok){showToast('This report could not be sent.');return;}g.net.rep=1;showToast('Report sent. Thank you.');if(G===g)render();}).catch(()=>showToast('No connection. Please try again.'));};}
+$('rpX').onclick=()=>$('rpD').close();
 function endAct(a){
+  if(a==='rep'){report();return;}
   if(a==='rm'&&G.net)openRoom(G.tc);
   else if(a==='rm')newGame(G.lv,G.human==='w'?'b':'w',G.tc,G.opp);
   else if(a==='no'&&G.opp)openRoom(G.tc);
@@ -1352,7 +1358,7 @@ function renderSide(){
   }else if(G.over&&!G.dismissed&&!G.hold){
     ov.hidden=false;
 const w=G.over.win?G.human:G.over.t==='Draw'?'':G.human==='w'?'b':'w';
-    ov.innerHTML='<div class="box res"><button class="x" data-a="close" type="button" aria-label="Close and see the board">✕</button><h3>'+(G.over.ab?'Game aborted':G.over.win?'You won':w?'You lost':'Draw')+'</h3><p class="sc">'+(G.over.ab?'':w==='w'?'1 – 0':w==='b'?'0 – 1':'½ – ½')+'</p><p>'+G.over.d+'</p>'+(G.rd!=null&&rated()?'<p class="rdl">'+SPN[speedOf()]+' rating '+ME.r[speedOf()].v+' <b class="'+(G.rd<0?'dn':'up')+'">'+sgn(G.rd)+'</b></p>':'')+endBtns()+'</div>';
+    ov.innerHTML='<div class="box res"><button class="x" data-a="close" type="button" aria-label="Close and see the board">✕</button><h3>'+(G.over.ab?'Game aborted':G.over.win?'You won':w?'You lost':'Draw')+'</h3><p class="sc">'+(G.over.ab?'':w==='w'?'1 – 0':w==='b'?'0 – 1':'½ – ½')+'</p><p>'+G.over.d+'</p>'+(G.rd!=null&&rated()?'<p class="rdl">'+SPN[speedOf()]+' rating '+ME.r[speedOf()].v+' <b class="'+(G.rd<0?'dn':'up')+'">'+sgn(G.rd)+'</b></p>':'')+endBtns()+(G.net&&!G.over.ab?'<button type="button" class="rp" data-a="rep"'+(G.net.rep?' disabled':'')+'>'+(G.net.rep?'Reported. Thank you.':'Report opponent')+'</button>':'')+'</div>';
   }else if(!G.promo){ov.hidden=true;ov.innerHTML='';}
   if(G.pz)renderPz();
   if(G.op)renderOp();
@@ -1495,7 +1501,7 @@ function ago(t){
 function renderHd(){
   const h=$('anHd');const m=mode==='play'&&!home;h.hidden=!m;if(!m)return;
   const lit=G.net?(netMs<250?5:netMs<450?4:netMs<900?3:netMs<2000?2:1):Math.ceil(G.lv/3);
-  h.innerHTML=(G.over?'<button type="button" id="anBack" aria-label="Back to my profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4.500M11 5l-7 7 7 7"/></svg></button>':'<svg class="lvb" viewBox="0 0 30 24" role="img" aria-label="'+(G.net?'Connection':'Computer strength, level '+G.lv+' of '+MAXLV)+'">'+[1,2,3,4,5].map(i=>'<rect x="'+(i*6-5)+'" y="'+(21-i*4)+'" width="4.500" height="'+(i*4)+'"'+(i>lit?' opacity=".22"':'')+'/>').join('')+'</svg>')+'<svg class="sp" viewBox="0 0 24 24" aria-hidden="true">'+SP[speedOf()]+'</svg><div><b>'+(G.fam?G.fam.n:(G.tc?TC[G.tc][2]:'No clock')+(G.tc&&!G.und?' • Rated':' • Casual'))+'</b>'+(G.an?'<span>'+(G.fam?G.fam.y:ago(G.an.at))+'</span>':'')+'</div><button type="button" data-b="menu" aria-label="Menu"><svg class="dots" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>';
+  h.innerHTML=(G.over?'<button type="button" id="anBack" aria-label="Back to my profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4.500M11 5l-7 7 7 7"/></svg></button>':'<svg class="lvb" viewBox="0 0 30 24" role="img" aria-label="'+(G.net?'Connection':'Computer strength, level '+G.lv+' of '+MAXLV)+'">'+[1,2,3,4,5].map(i=>'<rect x="'+(i*6-5)+'" y="'+(21-i*4)+'" width="4.500" height="'+(i*4)+'"'+(i>lit?' opacity=".22"':'')+'/>').join('')+'</svg>')+'<svg class="sp" viewBox="0 0 24 24" aria-hidden="true">'+SP[speedOf()]+'</svg><div><b>'+(G.fam?G.fam.n:(G.tc?TC[G.tc][2]:'No clock')+(G.net&&G.net.rated?' • Rated':' • Casual'))+'</b>'+(G.an?'<span>'+(G.fam?G.fam.y:ago(G.an.at))+'</span>':'')+'</div><button type="button" data-b="menu" aria-label="Menu"><svg class="dots" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>';
 }
 $('anHd').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='anBack'){if(G.fam){op.k=G.fam.k;setMode('op');}else{goHome();homeTab(true);}}else menu(!document.body.classList.contains('mopen'));};
@@ -2047,14 +2053,16 @@ function netFound(r,v){
   if(r.met)return;r.met=true;lsSet('chess10room',null);clearInterval(r.t);clearTimeout(r.t2);$('mmL').hidden=true;
   $('mm').style.setProperty('--f',100);$('mm').classList.add('found');$('mmC').hidden=true;$('mmT').textContent=v.opp;$('mmP').textContent='Opponent found'+(v.opp_rating&&v.opp!=='Anonymous'?' · rating '+v.opp_rating:'')+'. Good luck!';
   r.t2=setTimeout(()=>{if(room!==r)return;closeRoom();if(mode!=='play')setMode('play');if(!home)goHome();leaveHome();cancelAI();
-    G=fresh(G.lv,v.color,v.color==='b',r.tc);G.opp={n:v.opp,r:v.opp_rating||0};G.net={id:v.id};lowWarned=false;save();render();snd('start');netApply(v);netLoop();},1100);
+    G=fresh(G.lv,v.color,v.color==='b',r.tc);G.opp={n:v.opp,r:v.opp_rating||0};G.net={id:v.id,rated:!!v.rated};lowWarned=false;save();render();snd('start');netApply(v);netLoop();},1100);
 }
 /* a running online game: the server keeps the moves and both clocks */
 function netLoop(){clearTimeout(netT);if(!G||!G.net||G.net.end||mode!=='play'||home)return;netPoll();netT=setTimeout(netLoop,G.over||G.s.turn!==G.human?350:2000);}
 function netPoll(){if(netBusy||!G.net||G.net.end)return;const g=G;netBusy=true;rpc('chess_poll',{p_id:g.net.id}).then(v=>{netBusy=false;if(G===g)netApply(v);}).catch(()=>{netBusy=false;});}
+let awayMs=0,awayAt=0; // how long the page was out of view since the last move, kept with the game for fair play
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')awayAt=Date.now();else if(awayAt){awayMs+=Date.now()-awayAt;awayAt=0;}});
 function netSend(){
   const g=G,n=g.hist.length,h=g.hist[n-1];
-  rpc('chess_move',{p_id:g.net.id,p_ply:n-1,p_move:sqName(h.f)+sqName(h.t)+(h.pr||''),p_draw:!!g.over&&g.over.t==='Draw'}).then(v=>{if(G===g){netApply(v);netLoop();}}).catch(()=>{if(G===g)netLoop();});
+  rpc('chess_move',{p_id:g.net.id,p_ply:n-1,p_move:sqName(h.f)+sqName(h.t)+(h.pr||''),p_away:awayMs}).then(v=>{if(G===g){if(v&&v.moves.length>=n)awayMs=0;netApply(v);netLoop();}}).catch(()=>{if(G===g)netLoop();});
 }
 function netEnd(how){const g=G;rpc('chess_end',{p_id:g.net.id,p_how:how}).then(v=>{if(G===g)netApply(v);}).catch(()=>{if(G===g&&how==='resign')showToast('No connection. Please try again.');});}
 function netText(){if(G.over&&/^Checkmate/.test(G.over.t))G.over.d=G.over.win?'Well played.':'Your opponent won this one.';}
@@ -2065,9 +2073,9 @@ function netApply(v){
   if(v.moves.length<g.hist.length){if(v.status==='live'&&v.moves.length===g.hist.length-1&&g.s.turn!==g.human){if(Date.now()-(g.net.at||0)>1500){g.net.at=Date.now();netSend();}}}
   for(let i=g.hist.length;i<v.moves.length&&!g.over;i++){const u=uciMove(v.moves[i]),m=u&&g.leg.find(x=>x.f===u.f&&x.t===u.t&&x.pr===(u.pr||''));if(!m)break;g.look=null;g.tAt=0;apply(m,v.moves.length-i>1);netText();moved=true;}
   if(v.moves.length===g.hist.length){g.clk={w:v.w,b:v.b};g.ch[g.hist.length]={w:v.w,b:v.b};g.tAt=v.status==='live'&&g.hist.length?Date.now()-v.spent:0;}
-  if(g.over&&v.status==='live'&&moved&&g.s.turn===g.human)netEnd(g.over.t==='Draw'?'draw':'mated');
   if(v.status==='over'){
     g.net.end=1;
+    if(v.my&&v.delta!=null&&g.rd==null){const k=speedOf(g.tc);g.rd=v.delta;ME.r[k]=v.my;ME.h.push([Date.now(),k,v.my.v,v.my.v-v.delta]);meSave();moved=true;}
     if(!g.over){const win=v.result===g.human;
       g.over=v.result==='x'?{t:'Aborted',d:'The game ended before both players had moved.',ab:1}:v.result==='d'?{t:'Draw',d:'The game is a draw.'}
         :v.reason==='time'?(win?{t:'You win on time!',d:'Your opponent ran out of time.',win:true}:{t:'Time out',d:'Your clock ran out.'})
@@ -2088,6 +2096,7 @@ async function pullMe(){
   try{const v=await rpc('chess_me',{});if(!v)return;const p=v.profile||{};
     if(p.me&&p.me.n&&p.me.r&&Array.isArray(p.me.h)){ME=p.me;ME.name=v.name;lsSet('chess10me',JSON.stringify(ME));if(Array.isArray(p.games))lsSet('chess10games',JSON.stringify(p.games));}
     else if(!ME.name)ME.name=AU.nm||v.name;
+    if(v.ratings){const pz=ME.r.puzzle;ME.r={...v.ratings};if(pz)ME.r.puzzle=pz;ME.h=ME.h.filter(x=>x[1]==='puzzle').concat(v.log||[]).sort((a,b)=>a[0]-b[0]);lsSet('chess10me',JSON.stringify(ME));}
     const f=AU.fresh;delete AU.fresh;lsSet('chess10auth',JSON.stringify(AU));if(f&&!p.me)pushMe(true);
     if(f)showToast('Signed in as '+ME.name+'.');if(home&&!$('tG').hidden)renderGames();else if(G)render();
     accBtn();
@@ -2161,7 +2170,7 @@ if(!ME){ // first time: rebuild from the games already kept here
   const a=games().sort((x,y)=>x.at-y.at);if(a.length)ME.since=Math.min(ME.since,+a[0].at);
   for(const g of a)if(g.ov&&g.mv.length>1){const c=g.ch||[],f=c[0],l=c[c.length-1];if(g.tc&&f&&l)ME.ms+=Math.max(0,f.w-l.w)+Math.max(0,f.b-l.b);
     const o=g.ov,sc=o.win?1:o.t==='Draw'?.5:0;ME.n[o.win?0:sc?1:2]++;
-    if(g.tc)g.rd=rate(speedOf(g.tc,g.tc===CUSTOM?+g.cm:0,g.ci),ELO[(g.lv|0)-1]||550,sc,+g.at);}
+  }
   try{if(a.length)localStorage.setItem('chess10games',JSON.stringify(a.sort((x,y)=>y.at-x.at)));}catch(e){}
   meSave();
 }
@@ -2178,7 +2187,6 @@ function meRecord(o){
   if(G.pz){const id=pz.lv+'-'+pz.i;if(ME.pz[id])return;ME.pz[id]=1;if(!G.pz.used)rate('puzzle',PZR[pz.lv],o.pzWin?1:0);meSave();return;}
   if(mode!=='play'||G.hist.length<2||o.ab)return;
   const sc=o.win?1:o.t==='Draw'?.5:0;ME.n[o.win?0:sc?1:2]++;
-  if(G.tc&&!G.und)G.rd=rate(speedOf(),G.net?G.opp.r||1200:ELO[G.lv-1],sc);
   meSave();save();
 }
 setInterval(()=>{if(G&&mode==='play'&&!home&&!G.an&&!G.over&&G.hist.length&&document.visibilityState==='visible'){ME.ms+=5000;meSave();}},5000);
