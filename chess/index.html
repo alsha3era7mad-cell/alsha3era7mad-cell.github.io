@@ -208,7 +208,15 @@ body{padding-bottom:168px}
 .ring .kn{inset:28px;width:76px;height:76px;--g:#fff;--ps:var(--blue);animation:hop 1.400s ease-in-out infinite}.found .kn{animation:none}@keyframes hop{50%{transform:translateY(-7px)}}
 @media(prefers-reduced-motion:reduce){.ring .kn{animation:none}.ring .go{transition:none}}
 .au{display:flex;gap:8px}.au button{flex:1;font-size:14px}.au1 p{margin:0 0 12px;color:var(--mute);font-size:15px}.au1 small{color:var(--mute)}
-#auIn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;background:#000;border-color:#000;color:#fff;font-size:18px;font-weight:500}#auIn svg{width:20px;height:20px;fill:#fff}
+#acc{position:absolute;top:8px;right:max(4vw,16px);z-index:5;min-height:36px;padding:4px 14px;font-size:14px;background:none;border-color:transparent;color:var(--blue);font-weight:500}#acc.in{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:400;padding:2px 4px}#acc .av{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px}#acc span:last-child{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home{padding-top:26px}
+.gate{display:grid;justify-items:center;gap:12px;text-align:center;padding:30px 20px}.gate svg{width:84px;height:84px;--g:#fff;--ps:var(--blue)}.gate h2{margin:0}.gate p{margin:0 0 6px;color:var(--mute);max-width:44ch}.gate button{width:100%;max-width:340px;min-height:50px}
+#au{width:min(100% - 24px,400px);max-height:calc(100svh - 24px);border:0;border-radius:18px;padding:18px;background:#fff;color:var(--ink)}#au::backdrop{background:#14181f8c}#au h2{margin:0;color:var(--ink);font:500 21px/1.2 Roboto,"IBM Plex Sans Arabic",sans-serif}
+#auF{display:grid;gap:6px}#auF label{font-size:14px;color:var(--mute);margin-top:6px}#auF input{font:400 16px/1.2 Roboto,"IBM Plex Sans Arabic",sans-serif;width:100%;min-height:48px;padding:0 12px;border:1px solid #b9bec6;border-radius:9px;background:#fff;color:var(--ink)}#auF input:focus-visible{outline:3px solid var(--blue);outline-offset:0}
+.pw{position:relative}.pw input{padding-inline-end:72px!important}.pw button{position:absolute;right:2px;top:2px;background:none;border:0;font-size:14px;color:var(--blue)}
+#auM{margin:4px 0 0;min-height:1.400em;font-size:14px;color:#b3261e}#auM.ok{color:#1f7a55}#auGo{min-height:50px;font-size:17px}
+#auAp{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:10px;background:#000;border-color:#000;color:#fff;font-size:18px;font-weight:500}#auAp svg{width:20px;height:20px;fill:#fff}
+.auL{display:grid;margin-top:8px}.auL button{background:none;border:0;color:var(--blue);font-size:15px}
 #opPick{display:flex;align-items:center;gap:8px;text-align:start;min-height:34px;padding:4px 10px;font-size:13px;background:#f4f5f6}
 #opPick span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#opPick small{color:var(--mute);font-size:12px}
 #opPick svg,#pkL svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--mute);stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}
@@ -350,6 +358,7 @@ body.match{padding-bottom:0}
 /* on a computer: sections along the top, the tabs in the middle, the three buttons on the right */
 @media(min-width:900px){
   body:not(.match){padding-bottom:40px}
+  #acc{position:static;margin-inline-start:auto;font-size:15px}.home{padding-top:12px}
   header{justify-content:flex-start;align-items:center;gap:34px;padding-top:10px;padding-bottom:10px}
   #logo{position:static;width:auto;height:auto;overflow:visible;clip-path:none;display:flex;align-items:center;gap:8px;font-size:28px;font-weight:400}#logo svg{display:block;width:38px;height:38px;fill:none;stroke:var(--ink);stroke-width:4.500;stroke-linejoin:round}
   header .mode{position:static;display:flex;background:none;border:0;padding:0;gap:4px}header .mode i{display:none}header .mode button{font-size:15px;min-height:44px;padding:0 14px}header .mode button:hover,header .mode button[aria-pressed=true]{font-weight:400;color:var(--blue)}
@@ -478,10 +487,23 @@ body.lesson .play{width:min(100%,calc(100vh - 330px),720px)}
 <header class="band">
   <h1 class="sr" id="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M29 77 Q27 65 36 56 Q43 49 45 42 Q39 47 31 49 Q22 51 18 46 Q14 41 18 34 Q24 25 33 19 L35 9 Q41 11 45 16 L50 9 Q55 13 55 19 Q73 24 78 46 Q80 62 74 77Z"/><path d="M22 91 Q20 78 30 77 H72 Q82 78 80 91Z"/></svg>Chessway</h1>
   <nav class="mode" aria-label="Sections"><button id="mHm" type="button" aria-pressed="true"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 10.500L12 4l8 6.500V20h-5.500v-5.500h-5V20H4z"/></svg></i>Home</button><button id="mPz" type="button" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4.200a2.300 2.300 0 1 1 4.400 0H17v4.300a2.300 2.300 0 1 1 0 4.400V21h-4.600a2.200 2.200 0 1 0-3.800 0H4z"/></svg></i>Puzzles</button><button id="mOp" type="button" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.500L2.500 9.500l9.500 5 9.500-5z"/><path d="M6 11.800V16.500c1.600 1.500 3.700 2.300 6 2.300s4.400-.8 6-2.300v-4.700M21.500 9.500V16"/></svg></i>Learn</button><button id="mGm" type="button" aria-label="Famous games" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5.500a5 5 0 0 1-10 0zM12 14.500V18M8 20.500h8M9.500 18h5v2.500h-5z"/><path fill="none" d="M7 5.500H3.500V7A3.500 3.500 0 0 0 7 10.500M17 5.500h3.500V7a3.500 3.500 0 0 1-3.500 3.500"/></svg></i>Famous</button><button id="mDash" type="button" aria-pressed="false" hidden><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v8H4zM13.500 4H20v5h-6.500zM13.500 11.500H20V20h-6.500zM4 14.500h7V20H4z"/></svg></i>Dashboard</button></nav>
+  <button id="acc" type="button" hidden></button>
 </header>
 <div class="banner band" id="banner" hidden><span dir="auto"></span></div>
 <div class="approw band" id="appRow" hidden><span id="appNote"></span><button id="appBtn" type="button"></button></div>
 <button id="mPlay" type="button" aria-pressed="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M29 77 Q27 65 36 56 Q43 49 45 42 Q39 47 31 49 Q22 51 18 46 Q14 41 18 34 Q24 25 33 19 L35 9 Q41 11 45 16 L50 9 Q55 13 55 19 Q73 24 78 46 Q80 62 74 77Z"/><path d="M22 91 Q20 78 30 77 H72 Q82 78 80 91Z"/><circle cx="41" cy="29" r="2.6"/></svg>Play</button>
+<dialog id="au" aria-labelledby="auH">
+  <div class="mmh"><h2 id="auH">Sign in</h2><button type="button" id="auX" aria-label="Close">✕</button></div>
+  <form id="auF" novalidate>
+    <label id="auNL" for="auN">Your name in the game</label><input id="auN" name="nickname" maxlength="24" autocomplete="nickname">
+    <label id="auEL" for="auE">Email</label><input id="auE" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false">
+    <label id="auPL" for="auP">Password</label><div class="pw"><input id="auP" name="password" type="password" autocomplete="current-password" minlength="8"><button type="button" id="auV" aria-pressed="false">Show</button></div>
+    <p id="auM" role="alert"></p>
+    <button id="auGo" class="pri" type="submit">Sign in</button>
+  </form>
+  <button type="button" id="auAp" hidden></button>
+  <div class="auL"><button type="button" id="auSw"></button><button type="button" id="auFg">Forgot your password?</button></div>
+</dialog>
 <dialog id="mm" aria-label="Find an opponent">
   <div id="mmA"><div class="mmh"><h2 id="mmH">Choose the time</h2><button type="button" data-m="x" aria-label="Close">✕</button></div>
     <div class="hgrid" id="mmG"></div>
@@ -1938,11 +1960,11 @@ const lsGet=k=>{try{return localStorage.getItem(k);}catch(e){return null;}},lsSe
 let AU=null,appleOn=null,netMs=300,netBusy=false,netT=0;
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16));
 let KEY=NETON?lsGet('chess10key'):null;if(NETON&&!KEY){KEY=uuid();lsSet('chess10key',KEY);}
-function setAuth(t){AU=t?{at:t.access_token,rt:t.refresh_token,exp:Date.now()+(+t.expires_in||3600)*1000}:null;lsSet('chess10auth',AU?JSON.stringify(AU):null);}
+function setAuth(t){AU=t?{at:t.access_token,rt:t.refresh_token,nm:t.user&&t.user.user_metadata&&t.user.user_metadata.name||AU&&AU.nm||'',exp:Date.now()+(+t.expires_in||3600)*1000}:null;lsSet('chess10auth',AU?JSON.stringify(AU):null);}
 if(NETON){
   try{AU=JSON.parse(lsGet('chess10auth')||'null');}catch(e){}
   const h=new URLSearchParams(location.hash.slice(1));
-  if(h.get('access_token')){setAuth(Object.fromEntries(h));AU.fresh=1;}
+  if(h.get('access_token')){setAuth(Object.fromEntries(h));AU.fresh=1;if(h.get('type')==='recovery')setTimeout(()=>openAuth('new'),400);}
   else if(h.get('error_description'))setTimeout(()=>showToast('Sign in did not finish. Please try again.'),300);
   if(h.get('access_token')||h.get('error'))history.replaceState(null,'',location.pathname);
 }
@@ -1951,7 +1973,7 @@ let authWait=null;
 async function token(){
   if(!AU)return null;if(AU.exp>Date.now()+60000)return AU.at;
   authWait=authWait||(async()=>{const q=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:AU.rt})});
-    if(q.ok)setAuth(await q.json());else if(q.status<500)setAuth(null);})().finally(()=>{authWait=null;});
+    if(q.ok)setAuth(await q.json());else if(q.status<500){setAuth(null);accBtn();if(home&&!$('tG').hidden)renderGames();}})().finally(()=>{authWait=null;});
   await authWait;return AU&&AU.at;
 }
 async function rpc(fn,a){
@@ -2060,12 +2082,55 @@ async function pullMe(){
   if(!AU)return;
   try{const v=await rpc('chess_me',{});if(!v)return;const p=v.profile||{};
     if(p.me&&p.me.n&&p.me.r&&Array.isArray(p.me.h)){ME=p.me;ME.name=v.name;lsSet('chess10me',JSON.stringify(ME));if(Array.isArray(p.games))lsSet('chess10games',JSON.stringify(p.games));}
-    else if(!ME.name)ME.name=v.name;
+    else if(!ME.name)ME.name=AU.nm||v.name;
     const f=AU.fresh;delete AU.fresh;lsSet('chess10auth',JSON.stringify(AU));if(f&&!p.me)pushMe(true);
     if(f)showToast('Signed in as '+ME.name+'.');if(home&&!$('tG').hidden)renderGames();else if(G)render();
+    accBtn();
   }catch(e){}
 }
 function signIn(){location.href=SB+'/auth/v1/authorize?provider=apple&redirect_to='+encodeURIComponent(location.origin+location.pathname);}
+// the button at the top: "Sign in" for guests, the player's name once signed in
+function accBtn(){const b=$('acc');b.hidden=!NETON;if(!NETON)return;b.className=AU?'in':'';b.innerHTML=AU?'<span class="av">'+esc([...(ME.name||'P')][0].toUpperCase())+'</span><span>'+esc(ME.name||'Player')+'</span>':'Sign in';}
+$('acc').onclick=()=>{if(!AU){openAuth('in');return;}setMode('play');goHome();homeTab('G');scrollTo(0,0);};
+let auMode='in';
+const AUT={in:['Sign in','Sign in','New here? Create an account'],up:['Create your account','Create account','Already have an account? Sign in'],fg:['Reset your password','Send the link','Back to sign in'],new:['Choose a new password','Save the password','']};
+function openAuth(m){
+  auMode=m;const T=AUT[m],up=m==='up',pw=m!=='fg',em=m!=='new';
+  $('auH').textContent=T[0];$('auGo').textContent=T[1];$('auSw').textContent=T[2];$('auSw').hidden=!T[2];$('auFg').hidden=m!=='in';
+  for(const k of['auN','auNL'])$(k).hidden=!up;for(const k of['auE','auEL'])$(k).hidden=!em;$('auPL').hidden=!pw;$('auP').parentNode.hidden=!pw;
+  $('auP').autocomplete=m==='in'?'current-password':'new-password';$('auP').value='';$('auP').type='password';$('auV').textContent='Show';$('auV').setAttribute('aria-pressed',false);
+  if(up&&!$('auN').value)$('auN').value=ME.name;auSay('');
+  $('auAp').hidden=!appleOn||m==='fg'||m==='new';$('auAp').innerHTML=APL+'Sign in with Apple';if(appleOn===null)checkApple();
+  if(!$('au').open)$('au').showModal();(up?$('auN'):em?$('auE'):$('auP')).focus();
+}
+function auSay(t,ok){$('auM').textContent=t;$('auM').className=ok?'ok':'';}
+function checkApple(){appleOn=false;fetch(SB+'/auth/v1/settings',{headers:{apikey:SBK}}).then(q=>q.json()).then(d=>{appleOn=!!(d.external&&d.external.apple);if(appleOn&&$('au').open&&(auMode==='in'||auMode==='up')){$('auAp').innerHTML=APL+'Sign in with Apple';$('auAp').hidden=false;}}).catch(()=>{appleOn=null;});}
+const AUE={invalid_credentials:'The email or password is not right.',email_not_confirmed:'Open the link in our email first, then sign in here.',user_already_exists:'This email already has an account. Sign in instead.',email_exists:'This email already has an account. Sign in instead.',weak_password:'Choose a longer password, at least 8 characters.',email_address_invalid:'This email address does not look right.',email_address_not_authorized:'We cannot send email to this address yet. Please try again later.',over_email_send_rate_limit:'Too many emails were sent just now. Please try again in an hour.',over_request_rate_limit:'Too many tries. Please wait a few minutes.',same_password:'This is your current password. Choose a different one.',signup_disabled:'New accounts are closed for now.'};
+async function authCall(path,body,method,at){
+  let q;try{q=await fetch(SB+'/auth/v1/'+path,{method:method||'POST',headers:{apikey:SBK,'Content-Type':'application/json',...(at?{Authorization:'Bearer '+at}:{})},body:JSON.stringify(body)});}catch(e){throw new Error('No connection. Please try again.');}
+  const d=await q.json().catch(()=>({}));if(!q.ok)throw new Error(AUE[d.error_code]||'That did not work. Please try again.');return d;
+}
+async function signedIn(d,name){if(name&&!ME.name)ME.name=name;setAuth(d);AU.fresh=1;$('au').close();accBtn();await pullMe();}
+$('auF').onsubmit=async e=>{
+  e.preventDefault();const em=$('auE').value.trim(),pw=$('auP').value,nm=$('auN').value.trim().slice(0,24),back='redirect_to='+encodeURIComponent(location.origin+location.pathname),m=auMode;
+  if(m==='up'&&!nm){auSay('Write the name other players will see.');$('auN').focus();return;}
+  if(m!=='new'&&!/^\S+@\S+\.\S+$/.test(em)){auSay('Write your email address.');$('auE').focus();return;}
+  if(m!=='fg'&&pw.length<(m==='in'?1:8)){auSay(m==='in'?'Write your password.':'Choose a password of at least 8 characters.');$('auP').focus();return;}
+  $('auGo').disabled=true;auSay('');
+  try{
+    if(m==='in')await signedIn(await authCall('token?grant_type=password',{email:em,password:pw}));
+    else if(m==='up'){const d=await authCall('signup?'+back,{email:em,password:pw,data:{name:nm}});
+      if(d.access_token){ME.name=nm;await signedIn(d,nm);}
+      else if(d.identities&&!d.identities.length)auSay(AUE.user_already_exists);
+      else{openAuth('in');auSay('Almost done: open the link we sent to '+em+', then sign in here.',true);}}
+    else if(m==='fg'){await authCall('recover?'+back,{email:em});auSay('If this email has an account, a link is on its way to it.',true);}
+    else{await authCall('user',{password:pw},'PUT',await token());$('au').close();showToast('Your new password is saved.');}
+  }catch(x){auSay(x.message);}
+  $('auGo').disabled=false;
+};
+$('auX').onclick=()=>$('au').close();$('au').addEventListener('pointerdown',e=>{if(e.target===$('au'))$('au').close();});
+$('auSw').onclick=()=>openAuth(auMode==='in'?'up':'in');$('auFg').onclick=()=>openAuth('fg');$('auAp').onclick=()=>signIn();
+$('auV').onclick=()=>{const s=$('auP').type==='password';$('auP').type=s?'text':'password';$('auV').textContent=s?'Hide':'Show';$('auV').setAttribute('aria-pressed',s);};
 async function signOut(gone){
   if(!gone&&AU){try{await rpc('chess_save',{p_name:ME.name,p_profile:{me:ME,games:games()}});}catch(e){showToast('No connection. Please try again.');return;}
     fetch(SB+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+AU.at}}).catch(()=>{});}
@@ -2075,8 +2140,7 @@ const APL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.400 12.700c0
 function signCard(){
   if(!NETON)return'';
   if(AU)return'<div class="au"><button type="button" id="auOut">Sign out</button><button type="button" id="auDel">Delete account</button></div>';
-  if(appleOn===null){appleOn=false;fetch(SB+'/auth/v1/settings',{headers:{apikey:SBK}}).then(q=>q.json()).then(d=>{appleOn=!!(d.external&&d.external.apple);if(home&&!$('tG').hidden&&!profAll)renderGames();}).catch(()=>{appleOn=null;});}
-  return'<div class="card au1"><p>Playing as a guest. Sign in to use your own name, play other members and keep your profile on every device.</p>'+(appleOn?'<button type="button" id="auIn">'+APL+'Sign in with Apple</button>':'<small>Sign in opens soon.</small>')+'</div>';
+  return'';
 }
 // ---------- my profile: ratings, history and totals, kept on this device ----------
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -2122,9 +2186,10 @@ function gameRow(g){
 }
 function spent(ms){const m=Math.floor(ms/60000),h=Math.floor(m/60),d=Math.floor(h/24),p=(n,w)=>n+' '+w+(n===1?'':'s');return d?p(d,'day')+', '+p(h%24,'hour'):h?p(h,'hour')+', '+p(m%60,'minute'):p(m,'minute');}
 function renderGames(){
+  if(NETON&&!AU){$('tG').innerHTML='<div class="card gate"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#p-n"/></svg><h2>Sign in to see your profile</h2><p>Your name, ratings, rating graph and games are kept in your account and follow you to every device. The games you played here as a guest come with you.</p><button type="button" class="pri" data-au="up">Create account</button><button type="button" data-au="in">Sign in</button></div>';return;}
   const A=games(),el=$('tG');
   if(profAll){el.innerHTML='<div class="pfh"><button type="button" id="pfB" aria-label="Back to my profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4.500M11 5l-7 7 7 7"/></svg></button><h2>All games</h2></div><div class="card gl">'+(A.map(gameRow).join('')||'<p>No games yet.</p>')+'</div>';return;}
-  const n=ME.n,tot=n[0]+n[1]+n[2],pc=i=>tot?Math.round(n[i]/tot*100):0,on=navigator.onLine!==false,nm=meName()||(NETON&&!AU?'Guest':'Player');
+  const n=ME.n,tot=n[0]+n[1]+n[2],pc=i=>tot?Math.round(n[i]/tot*100):0,on=navigator.onLine!==false,nm=meName()||'Player';
   el.innerHTML='<div class="pfh"><span class="av" aria-hidden="true">'+esc([...nm][0].toUpperCase())+'</span><div><h2 id="pfN">'+esc(nm)+'</h2><small><i class="'+(on?'on':'')+'"></i>'+(on?'online':'offline')+'</small></div><button type="button" id="pfE" aria-label="Edit your name"'+(NETON&&!AU?' hidden':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19zM14 6.500L17.500 10"/></svg></button></div>'
     +signCard()+'<form id="pfF" hidden><label for="pfI">Your name</label><input id="pfI" maxlength="24" autocomplete="nickname"><button class="pri" type="submit">Save</button></form>'
     +'<div class="card">Member since '+new Date(ME.since).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'</div>'
@@ -2163,12 +2228,12 @@ addEventListener('resize',()=>{if(home&&!$('tG').hidden&&!profAll)drawHist();});
 $('tG').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.all){profAll=true;renderGames();scrollTo(0,0);}
   else if(b.id==='pfB'){profAll=false;renderGames();scrollTo(0,0);}
-  else if(b.id==='auIn')signIn();
+  else if(b.dataset.au)openAuth(b.dataset.au);
   else if(b.id==='auOut')signOut();
   else if(b.id==='auDel'){if(b.dataset.sure){rpc('chess_delete_account',{}).then(()=>signOut(true)).catch(()=>showToast('That did not work. Please try again.'));}else{b.dataset.sure=1;b.textContent='Tap again to delete everything';}}
   else if(b.id==='pfE'){const f=$('pfF');f.hidden=!f.hidden;if(!f.hidden){$('pfI').value=ME.name;$('pfI').focus();}}
   else if(b.dataset.r!==undefined){range=+b.dataset.r;$('tG').querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawHist();}});
-$('tG').addEventListener('submit',e=>{e.preventDefault();ME.name=$('pfI').value.trim().slice(0,24);meSave();pushMe(true);renderGames();});
+$('tG').addEventListener('submit',e=>{e.preventDefault();ME.name=$('pfI').value.trim().slice(0,24);meSave();pushMe(true);accBtn();renderGames();});
 $('tG').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=games().find(x=>x.id===+b.dataset.g);if(!g)return;
   cancelAI();load(g);leaveHome();G.dismissed=false;if(!G.over)G.tAt=Date.now();save();render();aiTurn();};
 function leaveHome(){home=false;matchView();$('home').hidden=true;document.querySelector('main').hidden=false;scrollTo(0,0);}
@@ -2751,7 +2816,7 @@ function start(data){
   makeWorker();
   applyTheme();
   {const cc=cfgCache();if(cc)applyCfg(cc,true);}
-  pullMe();
+  pullMe();accBtn();
   render();
   // a page refreshed in the middle of a game goes straight back to it
   if(data&&data.mv&&data.mv.length&&!data.home&&!G.over)aiTurn();else goHome();
