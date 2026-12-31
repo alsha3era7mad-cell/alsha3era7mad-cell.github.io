@@ -331,13 +331,17 @@ body.match{padding-bottom:0}
 .lb button{background:none;border:0;border-top:1px solid #e4e6e9;border-radius:0;min-height:44px}.lb button:hover{background:#eaf2ff}.lb button:disabled{opacity:1;background:#eaf2ff}.lb span{overflow:hidden;text-overflow:ellipsis}.lb small{color:var(--mute)}.lb svg{width:19px;height:19px;fill:#8a9099;vertical-align:-4px;margin-inline-end:8px}
 #mmL{display:grid;gap:8px;margin-bottom:8px}#mmU{font:400 16px/1.2 Roboto,sans-serif;min-height:46px;width:100%;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}#mmL button{min-height:48px}
 #logo svg{display:none}
+#daily{display:grid;gap:18px;margin-top:6px}.pf #daily{display:none}#daily h2{margin:0 0 10px;color:var(--ink);font:500 17px/1.2 Roboto,"IBM Plex Sans Arabic",sans-serif}#daily section>div{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dc{display:grid;gap:2px;padding:0 0 10px;background:var(--card);border-radius:12px;overflow:hidden;text-align:start;justify-items:stretch}.dc:hover{background:#eaf2ff}.dc b{font-weight:500;font-size:15px;padding:8px 12px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dc small{color:var(--mute);font-size:13px;padding:0 12px}
+.mb{position:relative;aspect-ratio:1;overflow:hidden;background:conic-gradient(#ae7a4e 25%,#f0dbb2 0 50%,#ae7a4e 0 75%,#f0dbb2 0) 0 0/25% 25%}.mb .pc,.mb i{position:absolute;top:0;left:0;width:12.5%;height:12.5%}.mb .pc{transition:transform .3s ease}.mb i{background:var(--hi)}
+@media(prefers-reduced-motion:reduce){.mb .pc{transition:none}}
 /* on a computer: sections along the top, the tabs in the middle, the three buttons on the right */
 @media(min-width:900px){
   body:not(.match){padding-bottom:40px}
   header{justify-content:flex-start;align-items:center;gap:34px;padding-top:10px;padding-bottom:10px}
   #logo{position:static;width:auto;height:auto;overflow:visible;clip-path:none;display:flex;align-items:center;gap:8px;font-size:28px;font-weight:400}#logo svg{display:block;width:38px;height:38px;fill:none;stroke:var(--ink);stroke-width:4.500;stroke-linejoin:round}
   header .mode{position:static;display:flex;background:none;border:0;padding:0;gap:4px}header .mode i{display:none}header .mode button{font-size:15px;min-height:44px;padding:0 14px}header .mode button:hover,header .mode button[aria-pressed=true]{font-weight:400;color:var(--blue)}
-  .home{max-width:1080px;grid-template-columns:minmax(0,1fr) 320px;gap:18px;padding-top:12px}.pf .hside{display:grid}.home .hside{padding-top:51px}
+  .home{max-width:1080px;grid-template-columns:minmax(0,1fr) 320px;gap:18px;padding-top:12px}.pf .hside{display:grid}.home .hside{padding-top:51px;grid-column:2;grid-row:1/3}#daily{grid-column:1}#daily section>div{grid-template-columns:repeat(4,minmax(0,1fr))}
   .hcol .hgrid button{min-height:96px;font-size:16px}.hcol .hgrid b{font-size:32px}
   .hbtn button{justify-content:flex-start;min-height:56px;padding:0 18px;gap:16px;font-size:17px}.hbtn svg{width:30px;height:30px}
   #hCnt{display:grid;gap:2px;justify-content:start;font-size:15px}
@@ -503,6 +507,7 @@ body.lesson .play{width:min(100%,calc(100vh - 330px),720px)}
   </form>
   <p id="hCnt" hidden></p>
   </div>
+  <div id="daily"></div>
 </section>
 <main class="band">
   <section class="play" aria-label="Chess board">
@@ -1908,7 +1913,7 @@ function goHome(){
   $('hCont').textContent='Continue your game · '+TC[G.tc][2];
 }
 function homeTab(t){ // 'Q' quick playing, 'L' lobby, 'G' profile
-  t=t===true?'G':t||'Q';for(const k of['Q','L','G']){$('t'+k).hidden=k!==t;$('tb'+k).setAttribute('aria-selected',k===t);}
+  dayPick();t=t===true?'G':t||'Q';for(const k of['Q','L','G']){$('t'+k).hidden=k!==t;$('tb'+k).setAttribute('aria-selected',k===t);}
   $('home').classList.toggle('pf',t==='G');
   if(t==='G'){profAll=false;renderGames();}
   if(t==='L')renderLobby();lobbyLoop();
@@ -2535,6 +2540,42 @@ function famAn(k){
   leaveHome();startAn();
 }
 // each famous game asks for one ad per visit
+/* eight small boards on the opening screen that play by themselves: four famous games and four lessons, new ones each day */
+let dayN=-1,dayB=[],dayT=0;
+function dayPick(){
+  const t=new Date(),d=Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5);
+  if(d===dayN)return;dayN=d;
+  const F=[],L=[];OP.forEach((O,k)=>{if(O.cat==='gm')F.push(k);else if(!FAMOUS.test(O.n))L.push(k);});
+  const step=n=>{let q=Math.floor(n*.382)|1;const g=(a,b)=>b?g(b,a%b):a;while(g(q,n)>1)q+=2;return q;}; // visits every item before repeating
+  const at=(A,i)=>A[(d*4+i)*step(A.length)%A.length],card=k=>{const O=OP[k],s=shortName(O.n);
+    return'<button type="button" class="dc" data-k="'+k+'" aria-label="'+esc(O.n)+'"><div class="mb" aria-hidden="true"></div><b>'+esc(s[0])+'</b><small>'+esc(s[1]||({op:'Opening',mid:'Middlegame',end:'Endgame',gm:'Famous game'})[O.cat||'op'])+'</small></button>';};
+  $('daily').innerHTML='<section><h2>Famous games today</h2><div>'+[0,1,2,3].map(i=>card(at(F,i))).join('')+'</div></section><section><h2>Lessons today</h2><div>'+[0,1,2,3].map(i=>card(at(L,i))).join('')+'</div></section>';
+  dayB=[...$('daily').querySelectorAll('.dc')].map((el,i)=>{const O=OP[+el.dataset.k];return{el:el.querySelector('.mb'),O,mv:(O.vars[0]||O).mv,flip:O.side==='b',wait:i%3};});
+  dayB.forEach(dayReset);
+}
+function daySq(B,q){const v=B.flip?63-q:q;return'translate('+(v&7)*100+'%,'+(v>>3)*100+'%)';}
+function dayReset(B){
+  B.s=B.O.f?parseFEN(B.O.f):initPos();B.i=0;B.p={};B.el.innerHTML='';
+  B.s.b.forEach((p,q)=>{if(!p)return;const n=document.createElement('span');n.className='pc '+(isW(p)?'w':'b');n.innerHTML=gl(p.toLowerCase());n.style.transform=daySq(B,q);B.p[q]=n;B.el.append(n);});
+  B.a=[0,1].map(()=>{const n=document.createElement('i');B.el.prepend(n);n.hidden=true;return n;});
+}
+function dayStep(B){
+  if(B.wait>0){B.wait--;return;}
+  if(B.i>=B.mv.length){dayReset(B);B.wait=1;return;}
+  const L=legal(B.s),m=L.find(x=>strip(san(B.s,x,L))===strip(B.mv[B.i][0]));if(!m){B.i=B.mv.length;return;}
+  const n=B.p[m.f],w=B.s.turn==='w',drop=q=>{if(B.p[q]){B.p[q].remove();delete B.p[q];}};
+  if(m.ep)drop(m.t+(w?8:-8));else drop(m.t);
+  delete B.p[m.f];B.p[m.t]=n;B.el.append(n);n.getBoundingClientRect();n.style.transform=daySq(B,m.t);if(m.pr)n.innerHTML=gl(m.pr);
+  if(m.ca){const[a,b]=m.t===62?[63,61]:m.t===58?[56,59]:m.t===6?[7,5]:[0,3],k=B.p[a];delete B.p[a];B.p[b]=k;k.style.transform=daySq(B,b);}
+  [m.f,m.t].forEach((q,i)=>{B.a[i].hidden=false;B.a[i].style.transform=daySq(B,q);});
+  make(B.s,m);B.i++;if(B.i>=B.mv.length)B.wait=3;
+}
+let dayI=0;
+setInterval(()=>{ // one board moves at a time, only while it can be seen
+  if(!home||$('home').classList.contains('pf')||document.visibilityState!=='visible'||$('mm').open)return;
+  const B=dayB[dayI++%8];if(!B)return;const q=B.el.getBoundingClientRect();if(q.bottom>0&&q.top<innerHeight)dayStep(B);
+},170);
+$('daily').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=+b.dataset.k;op.k=k;op.v=0;setMode('op');openOp(k,0,false,0);scrollTo(0,0);};
 $('opAn').onclick=()=>{const k=op.k;if(famOpen.has(k)){famAn(k);return;}showAd('The analysis opens when the ad ends.',()=>{famOpen.add(k);famAn(k);});$('board').scrollIntoView({block:'nearest'});};
 $('opSel').addEventListener('change',e=>openOp(+e.target.value,0));
 $('opStart').onclick=()=>openOp(op.k,0);
