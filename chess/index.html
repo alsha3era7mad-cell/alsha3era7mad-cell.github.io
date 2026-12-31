@@ -149,10 +149,10 @@ button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--in
 .approw{max-width:1240px;margin:8px auto 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--mute);font-size:14px}
 .approw button{min-height:36px;padding:4px 12px;font-size:14px}
 .home{max-width:720px;margin:auto;padding-top:16px;padding-bottom:40px;display:grid;gap:14px}
-.htabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.htabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
 .htabs button{background:none;border:0;border-radius:0;padding:6px 2px;font-size:15px;text-align:center;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px}
 .htabs button[aria-selected=true]{color:var(--ink);background:none;border-bottom-color:var(--blue)}
-#tQ,#tG{display:grid;gap:14px}#tG{gap:14px}
+.hcol,.hside{display:grid;gap:14px;align-content:start}.pf .hside{display:none}#tQ,#tG,#tL{display:grid;gap:14px}#tG{gap:14px}
 #tG>p{margin:18px 0;color:var(--mute);text-align:center}
 .up{color:#1f8a3b}.dn{color:#c8285a}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
@@ -324,6 +324,27 @@ body.match{padding-bottom:0}
 #hCus{font-size:17px;color:var(--ink)}
 .hbtn{display:grid;gap:8px}
 .hbtn button{min-height:48px;background:var(--card);display:flex;align-items:center;justify-content:center;gap:8px}
+.hbtn svg{width:24px;height:24px;fill:none;stroke:#8a9099;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+#hCnt{margin:0;display:flex;gap:18px;justify-content:center;color:var(--mute);font-size:14px}#hCnt b{font-weight:500;color:var(--ink)}
+.lb{padding:4px 0}.lb p{margin:0;padding:26px 18px;text-align:center;color:var(--mute)}.lb a{color:var(--blue)}
+.lbh,.lb button{display:grid;grid-template-columns:minmax(0,1.500fr) minmax(0,.8fr) minmax(0,1.100fr);align-items:center;gap:8px;width:100%;padding:11px 16px;text-align:start;font-size:15px}.lbh{color:var(--mute);font-size:14px}
+.lb button{background:none;border:0;border-top:1px solid #e4e6e9;border-radius:0;min-height:44px}.lb button:hover{background:#eaf2ff}.lb button:disabled{opacity:1;background:#eaf2ff}.lb span{overflow:hidden;text-overflow:ellipsis}.lb small{color:var(--mute)}.lb svg{width:19px;height:19px;fill:#8a9099;vertical-align:-4px;margin-inline-end:8px}
+#mmL{display:grid;gap:8px;margin-bottom:8px}#mmU{font:400 16px/1.2 Roboto,sans-serif;min-height:46px;width:100%;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}#mmL button{min-height:48px}
+#logo svg{display:none}
+/* on a computer: sections along the top, the tabs in the middle, the three buttons on the right */
+@media(min-width:900px){
+  body:not(.match){padding-bottom:40px}
+  header{justify-content:flex-start;align-items:center;gap:34px;padding-top:10px;padding-bottom:10px}
+  #logo{position:static;width:auto;height:auto;overflow:visible;clip-path:none;display:flex;align-items:center;gap:8px;font-size:28px;font-weight:400}#logo svg{display:block;width:38px;height:38px;fill:none;stroke:var(--ink);stroke-width:4.500;stroke-linejoin:round}
+  header .mode{position:static;display:flex;background:none;border:0;padding:0;gap:4px}header .mode i{display:none}header .mode button{font-size:15px;min-height:44px;padding:0 14px}header .mode button:hover,header .mode button[aria-pressed=true]{font-weight:400;color:var(--blue)}
+  .home{max-width:1080px;grid-template-columns:minmax(0,1fr) 320px;gap:18px;padding-top:12px}.pf .hside{display:grid}.home .hside{padding-top:51px}
+  .hcol .hgrid button{min-height:96px;font-size:16px}.hcol .hgrid b{font-size:32px}
+  .hbtn button{justify-content:flex-start;min-height:56px;padding:0 18px;gap:16px;font-size:17px}.hbtn svg{width:30px;height:30px}
+  #hCnt{display:grid;gap:2px;justify-content:start;font-size:15px}
+  #mPlay{bottom:24px}#home:not([hidden])~#mPlay{display:none}
+  .toast{bottom:20px}
+  .lbh,.lb button{padding-inline:26px}
+}
 .hbtn button:disabled{opacity:1;color:var(--mute);background:transparent}
 .hbtn p{margin:0;color:var(--mute);text-align:center}
 .hbtn small{font-size:13px;border:1px solid var(--line);border-radius:20px;padding:1px 8px}
@@ -439,23 +460,25 @@ body.lesson .play{width:min(100%,calc(100vh - 330px),720px)}
   </defs>
 </svg>
 <header class="band">
-  <h1 class="sr">Chess</h1>
+  <h1 class="sr" id="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M29 77 Q27 65 36 56 Q43 49 45 42 Q39 47 31 49 Q22 51 18 46 Q14 41 18 34 Q24 25 33 19 L35 9 Q41 11 45 16 L50 9 Q55 13 55 19 Q73 24 78 46 Q80 62 74 77Z"/><path d="M22 91 Q20 78 30 77 H72 Q82 78 80 91Z"/></svg>Chess</h1>
   <nav class="mode" aria-label="Sections"><button id="mHm" type="button" aria-pressed="true"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 10.500L12 4l8 6.500V20h-5.500v-5.500h-5V20H4z"/></svg></i>Home</button><button id="mPz" type="button" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4.200a2.300 2.300 0 1 1 4.400 0H17v4.300a2.300 2.300 0 1 1 0 4.400V21h-4.600a2.200 2.200 0 1 0-3.800 0H4z"/></svg></i>Puzzles</button><button id="mOp" type="button" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.500L2.500 9.500l9.500 5 9.500-5z"/><path d="M6 11.800V16.500c1.600 1.500 3.700 2.300 6 2.300s4.400-.8 6-2.300v-4.700M21.500 9.500V16"/></svg></i>Learn</button><button id="mGm" type="button" aria-label="Famous games" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5.500a5 5 0 0 1-10 0zM12 14.500V18M8 20.500h8M9.500 18h5v2.500h-5z"/><path fill="none" d="M7 5.500H3.500V7A3.500 3.500 0 0 0 7 10.500M17 5.500h3.500V7a3.500 3.500 0 0 1-3.500 3.500"/></svg></i>Famous</button><button id="mDash" type="button" aria-pressed="false" hidden><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v8H4zM13.500 4H20v5h-6.500zM13.500 11.500H20V20h-6.500zM4 14.500h7V20H4z"/></svg></i>Dashboard</button></nav>
 </header>
 <div class="banner band" id="banner" hidden><span dir="auto"></span></div>
 <div class="approw band" id="appRow" hidden><span id="appNote"></span><button id="appBtn" type="button"></button></div>
 <button id="mPlay" type="button" aria-pressed="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M29 77 Q27 65 36 56 Q43 49 45 42 Q39 47 31 49 Q22 51 18 46 Q14 41 18 34 Q24 25 33 19 L35 9 Q41 11 45 16 L50 9 Q55 13 55 19 Q73 24 78 46 Q80 62 74 77Z"/><path d="M22 91 Q20 78 30 77 H72 Q82 78 80 91Z"/><circle cx="41" cy="29" r="2.6"/></svg>Play</button>
 <dialog id="mm" aria-label="Find an opponent">
-  <div id="mmA"><div class="mmh"><h2>Choose the time</h2><button type="button" data-m="x" aria-label="Close">✕</button></div>
+  <div id="mmA"><div class="mmh"><h2 id="mmH">Choose the time</h2><button type="button" data-m="x" aria-label="Close">✕</button></div>
     <div class="hgrid" id="mmG"></div>
     <form id="mmF" hidden><label for="mmM">Minutes each<input id="mmM" type="number" min="1" max="180" step="1" inputmode="numeric" required></label><label for="mmI">Seconds per move<input id="mmI" type="number" min="0" max="60" step="1" inputmode="numeric" required></label><button class="pri" type="submit">Open the room</button></form></div>
-  <div id="mmB" hidden><div class="ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><circle class="go" cx="60" cy="60" r="54" pathLength="100"/></svg><svg class="kn" viewBox="0 0 100 100"><use href="#p-n"/></svg></div><h2 id="mmT"></h2><p id="mmP" role="status"></p><button type="button" id="mmC" data-m="x">Cancel</button></div>
+  <div id="mmB" hidden><div class="ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><circle class="go" cx="60" cy="60" r="54" pathLength="100"/></svg><svg class="kn" viewBox="0 0 100 100"><use href="#p-n"/></svg></div><h2 id="mmT"></h2><p id="mmP" role="status"></p><div id="mmL" hidden><input id="mmU" readonly aria-label="Link for your friend"><button type="button" class="pri" data-m="share">Send the link</button></div><button type="button" id="mmC" data-m="x">Cancel</button></div>
 </dialog>
 <dialog id="pick" aria-label="Choose from the list"><div class="pkh"><input id="pkQ" type="search" placeholder="Search" aria-label="Search the list" autocomplete="off"><button id="pkX" type="button" aria-label="Close">✕</button></div><div id="pkL" tabindex="-1"></div></dialog>
 <div class="toast" id="toast" role="status" hidden><span aria-hidden="true">📣</span><p dir="auto"></p><button id="toastX" type="button" aria-label="Close">✕</button></div>
 <section class="home band" id="home" aria-label="Choose a time" hidden>
-  <div class="htabs" role="tablist"><button id="tbQ" type="button" role="tab" aria-controls="tQ" aria-selected="true">Quick playing</button><button id="tbG" type="button" role="tab" aria-controls="tG" aria-selected="false">My profile</button></div>
+  <div class="hcol">
+  <div class="htabs" role="tablist"><button id="tbQ" type="button" role="tab" aria-controls="tQ" aria-selected="true">Quick playing</button><button id="tbL" type="button" role="tab" aria-controls="tL" aria-selected="false">Lobby</button><button id="tbG" type="button" role="tab" aria-controls="tG" aria-selected="false">My profile</button></div>
   <div id="tG" role="tabpanel" aria-labelledby="tbG" hidden></div>
+  <div id="tL" role="tabpanel" aria-labelledby="tbL" hidden></div>
   <div id="tQ" role="tabpanel" aria-labelledby="tbQ">
   <div class="hgrid" id="hGrid"></div>
   <form id="hForm" hidden>
@@ -464,11 +487,13 @@ body.lesson .play{width:min(100%,calc(100vh - 330px),720px)}
     <button id="hGo" class="pri" type="submit">Start game</button>
   </form>
   <button id="hCont" class="pri" type="button" hidden></button>
+  </div>
+  </div>
+  <div class="hside">
   <div class="hbtn">
-    <!-- playing a friend by link is not built yet: its button stays hidden -->
-    <button id="hNew" type="button">Create a game</button>
-    <button id="hFr" type="button" disabled hidden>Play with a friend<small>Soon</small></button>
-    <button id="hPc" type="button" aria-expanded="false" aria-controls="hPcF">Play with the computer</button>
+    <button id="hNew" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.200"/><path d="M5.500 20c0-4 2.800-6.500 6.500-6.500s6.500 2.500 6.500 6.500z"/><circle cx="4.800" cy="9.500" r="2.200"/><circle cx="19.200" cy="9.500" r="2.200"/><path d="M.8 17.500c0-2.800 1.600-4.500 4-4.500M23.200 17.500c0-2.800-1.600-4.500-4-4.500"/></svg>Create lobby game</button>
+    <button id="hFr" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.500c0-4.500 3.300-7 8-7s8 2.500 8 7z"/></svg>Challenge a friend</button>
+    <button id="hPc" type="button" aria-expanded="false" aria-controls="hPcF"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/></svg>Play against computer</button>
   </div>
   <form id="hPcF" hidden>
     <label for="hLv">Computer level</label><select id="hLv"></select>
@@ -476,6 +501,7 @@ body.lesson .play{width:min(100%,calc(100vh - 330px),720px)}
     <label for="hCol">Your colour</label><select id="hCol"><option value="w">White</option><option value="b">Black</option><option value="r">Random</option></select>
     <button id="hPcGo" class="pri" type="submit">Start game</button>
   </form>
+  <p id="hCnt" hidden></p>
   </div>
 </section>
 <main class="band">
@@ -1831,18 +1857,23 @@ $('mPlay').onclick=()=>openRoom();
 const ROOM_WAIT=7; // seconds before a computer player takes the empty seat
 let room=null;
 function roomShow(b){$('mmA').hidden=b;$('mmB').hidden=!b;}
-function openRoom(tc){
+let roomKind='';
+function openRoom(tc,kind){
+  roomKind=kind||'';
   if(!$('mm').open)$('mm').showModal();
+  $('mmH').textContent=kind==='friend'?'Challenge a friend':kind==='lobby'?'Create lobby game':'Choose the time';
   if(tc!=null){waitRoom(tc);return;}
   roomShow(false);$('mmF').hidden=true;
   $('mmG').innerHTML=HOME.map(([i,n])=>'<button type="button" data-tc="'+i+'" aria-label="'+n+': '+TC[i][3]+'"><b>'+TC[i][2]+'</b>'+n+'</button>').join('')+'<button type="button" data-m="cu">Custom</button>';
 }
-function closeRoom(){if(room){clearInterval(room.t);clearTimeout(room.t2);if(room.id&&!room.met)rpc('chess_cancel',{p_id:room.id}).catch(()=>{});room=null;}if($('mm').open)$('mm').close();}
+function closeRoom(){if(room){clearInterval(room.t);clearTimeout(room.t2);if(room.id&&!room.met)rpc('chess_cancel',{p_id:room.id}).catch(()=>{});if(!room.met)lsSet('chess10room',null);room=null;lobbyLoop();}if($('mm').open)$('mm').close();}
 // An open room: {tc, member, id}. Members meet members and guests meet guests; netSeek() asks the server.
 function waitRoom(tc){
+  $('mmL').hidden=true;
+  if(NETON&&tc&&roomKind){longRoom(tc,roomKind);return;}
   if(room){clearInterval(room.t);clearTimeout(room.t2);}
   const r=room={tc,member:NETON?!!AU:!!ME.name,left:ROOM_WAIT},nm=TC[tc][2]+' · '+(SPN[speedOf(tc)]||'No clock');
-  roomShow(true);$('mm').classList.remove('found');$('mmC').hidden=false;$('mmT').textContent=nm;
+  roomShow(true);$('mm').classList.remove('found');$('mmC').hidden=false;$('mmC').textContent='Cancel';$('mmT').textContent=nm;
   const say=()=>{$('mmP').textContent='Your room is open. Waiting for an opponent… '+r.left;$('mm').style.setProperty('--f',100-r.left/ROOM_WAIT*100);};
   say();if(NETON&&tc)netSeek(r);
   r.t=setInterval(()=>{if(room!==r)return;r.left--;if(r.left>0){say();return;}clearInterval(r.t);if(r.id)netGiveUp(r);else botJoins(r);},1000);
@@ -1861,6 +1892,7 @@ $('mm').addEventListener('close',closeRoom);
 $('mm').onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target===$('mm')&&!room)closeRoom();return;}
   if(b.dataset.tc)waitRoom(+b.dataset.tc);
   else if(b.dataset.m==='x')closeRoom();
+  else if(b.dataset.m==='share')shareLink();
   else if(b.dataset.m==='cu'){$('mmF').hidden=false;$('mmM').value=TC[CUSTOM][0]/60;$('mmI').value=TC[CUSTOM][1];$('mmF').scrollIntoView({block:'nearest'});}};
 $('mmF').onsubmit=e=>{e.preventDefault();setCustom($('mmM').value,$('mmI').value);waitRoom(CUSTOM);};
 $('mHm').onclick=()=>{setMode('play');goHome();};
@@ -1875,8 +1907,13 @@ function goHome(){
   $('hCont').hidden=!G.hist.length||!!G.over;
   $('hCont').textContent='Continue your game · '+TC[G.tc][2];
 }
-function homeTab(g){$('tQ').hidden=g;$('tG').hidden=!g;$('tbQ').setAttribute('aria-selected',!g);$('tbG').setAttribute('aria-selected',g);if(g){profAll=false;renderGames();}}
-$('tbQ').onclick=()=>homeTab(false);$('tbG').onclick=()=>homeTab(true);
+function homeTab(t){ // 'Q' quick playing, 'L' lobby, 'G' profile
+  t=t===true?'G':t||'Q';for(const k of['Q','L','G']){$('t'+k).hidden=k!==t;$('tb'+k).setAttribute('aria-selected',k===t);}
+  $('home').classList.toggle('pf',t==='G');
+  if(t==='G'){profAll=false;renderGames();}
+  if(t==='L')renderLobby();lobbyLoop();
+}
+for(const k of['Q','L','G'])$('tb'+k).onclick=()=>homeTab(k);
 // ---------- online play and accounts: only on the game's own website, never inside Claude ----------
 const NETON=/(^|\.)github\.io$/.test(location.hostname)||location.hostname==='localhost';
 const SB='https://gtwuapvyqhfyyiatlzib.supabase.co',SBK='sb_publishable_1nfLE9w-f6auJO6fEZ1uwg_ADI9YbpS'; // public key: the tables are closed, only the chess_ functions answer
@@ -1907,6 +1944,50 @@ async function rpc(fn,a){
     netMs=netMs*.6+(performance.now()-t0)*.4;if(!q.ok)throw new Error(fn+' '+q.status);return await q.json();}
   catch(e){netMs=Math.max(netMs,2500);throw e;}finally{clearTimeout(to);}
 }
+/* the lobby: open rooms anyone of the same kind may enter, and how many people are here */
+let lobT=0,LOB=null,lobErr=false;
+function lobbyLoop(){clearTimeout(lobT);if(!NETON)return;
+  const see=home&&!$('tL').hidden&&!room,vis=document.visibilityState==='visible';
+  if(vis)rpc('chess_lobby',{p_list:see}).then(v=>{lobErr=false;if(v.rooms)LOB=v.rooms;$('hCnt').hidden=false;$('hCnt').innerHTML='<span><b>'+(+v.players).toLocaleString('en-US')+'</b> '+(v.players===1?'player':'players')+'</span><span><b>'+(+v.games).toLocaleString('en-US')+'</b> '+(v.games===1?'game':'games')+' in play</span>';if(see)renderLobby();}).catch(()=>{lobErr=true;if(see)renderLobby();});
+  lobT=setTimeout(lobbyLoop,see?1500:30000);
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){lobbyLoop();if(G&&G.net)netLoop();}});
+function renderLobby(){
+  const el=$('tL');
+  if(!NETON){el.innerHTML='<div class="card lb"><p>The lobby is on the game’s website:<br><a href="https://alsha3era7mad-cell.github.io/chess/">alsha3era7mad-cell.github.io/chess</a></p></div>';return;}
+  const row=x=>{const sp=speedOf(1,x.base/60,x.inc);return'<button type="button" data-j="'+esc(x.id)+'"'+(x.mine?' disabled':'')+'><span>'+esc(x.name)+(x.rating&&x.name!=='Anonymous'?' <small>'+(+x.rating)+'</small>':'')+'</span><span>'+(+x.base/60)+'+'+(+x.inc)+'</span><span><svg viewBox="0 0 24 24" aria-hidden="true">'+SP[sp]+'</svg>'+SPN[sp]+'</span></button>';};
+  const h='<div class="card lb"><div class="lbh"><span>Player</span><span>Time</span><span>Mode</span></div>'+(LOB&&LOB.length?LOB.map(row).join(''):'<p>'+(lobErr?'No connection. Trying again…':LOB?'No open games right now. Create one and it shows up here for everyone.':'Loading…')+'</p>')+'</div>';
+  if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h;}
+}
+const tcOf=(b,i)=>{const k=TC.findIndex((t,n)=>n!==CUSTOM&&t[0]===b&&t[1]===i);if(k>0)return k;setCustom(b/60,i);return CUSTOM;};
+$('tL').onclick=e=>{const b=e.target.closest('[data-j]');if(b)joinRoom(b.dataset.j);};
+function joinRoom(id){
+  if(!$('mm').open)$('mm').showModal();roomShow(true);$('mmL').hidden=true;$('mm').classList.remove('found');$('mmC').hidden=false;$('mmC').textContent='Cancel';$('mmT').textContent='Joining…';$('mmP').textContent='';$('mm').style.setProperty('--f',40);
+  const r=room={tc:1,member:!!AU,done:true};
+  rpc('chess_join',{p_id:id,p_rating:null}).then(v=>{if(room!==r)return;
+    if(!v||v.status==='over'){lsSet('chess10room',null);$('mmT').textContent='This game is not available';$('mmP').textContent='Someone else took the seat, or it was closed.';$('mmC').textContent='Close';return;}
+    r.tc=tcOf(v.base,v.inc);r.id=v.id;if(v.status==='live')netFound(r,v);else longRoom(r.tc,v.kind,v);
+  }).catch(()=>{if(room===r){$('mmT').textContent='No connection';$('mmP').textContent='Please try again.';}});
+}
+// a room without a countdown: in the lobby until someone enters, or behind a link for a friend
+function longRoom(tc,kind,old){
+  if(room){clearInterval(room.t);clearTimeout(room.t2);}
+  const r=room={tc,member:!!AU,kind},q=ME.r[speedOf(tc)];
+  roomShow(true);$('mm').classList.remove('found');$('mm').style.setProperty('--f',100);$('mmC').hidden=false;$('mmC').textContent='Cancel';
+  $('mmT').textContent=TC[tc][2]+' · '+SPN[speedOf(tc)];$('mmP').textContent='Opening your room…';
+  const go=v=>{if(room!==r){if(!old)rpc('chess_cancel',{p_id:v.id}).catch(()=>{});return;}
+    r.id=v.id;$('mmP').textContent=kind==='friend'?'Send this link to your friend. The game starts when they open it.':'Your game is in the lobby. Waiting for someone to join…';
+    if(kind==='friend'){$('mmU').value=location.origin+location.pathname+'#join-'+v.id;$('mmL').hidden=false;lsSet('chess10room',v.id);}
+    const loop=()=>{if(room!==r||r.met)return;rpc('chess_poll',{p_id:r.id}).then(w=>{if(room!==r)return;if(!w){lsSet('chess10room',null);$('mmP').textContent='This room was closed.';$('mmL').hidden=true;$('mmC').textContent='Close';return;}if(w.status==='live')netFound(r,w);else setTimeout(loop,1000);}).catch(()=>setTimeout(loop,2000));};
+    setTimeout(loop,700);};
+  if(old)go(old);else rpc('chess_open',{p_base:TC[tc][0],p_inc:TC[tc][1],p_kind:kind,p_rating:q?q.v:null}).then(go).catch(()=>{if(room===r)$('mmP').textContent='No connection. Please try again.';});
+}
+function shareLink(){
+  const u=$('mmU').value,ok=()=>{const b=$('mmL').querySelector('button');b.textContent='Link copied';setTimeout(()=>{b.textContent='Send the link';},2000);};
+  if(navigator.share)navigator.share({title:'Chess',text:'Play chess with me',url:u}).catch(()=>{});
+  else if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok).catch(()=>$('mmU').select());else $('mmU').select();
+}
+$('hFr').hidden=!NETON;
 /* finding an opponent */
 function netSeek(r){
   const q=ME.r[speedOf(r.tc)];
@@ -1919,7 +2000,7 @@ function netSeek(r){
 }
 function netGiveUp(r){r.done=true;rpc('chess_cancel',{p_id:r.id}).then(v=>{if(room!==r)return;if(v&&v.status==='live')netFound(r,v);else{r.id=null;botJoins(r);}}).catch(()=>{if(room===r){r.id=null;botJoins(r);}});}
 function netFound(r,v){
-  if(r.met)return;r.met=true;clearInterval(r.t);clearTimeout(r.t2);
+  if(r.met)return;r.met=true;lsSet('chess10room',null);clearInterval(r.t);clearTimeout(r.t2);$('mmL').hidden=true;
   $('mm').style.setProperty('--f',100);$('mm').classList.add('found');$('mmC').hidden=true;$('mmT').textContent=v.opp;$('mmP').textContent='Opponent found'+(v.opp_rating&&v.opp!=='Anonymous'?' · rating '+v.opp_rating:'')+'. Good luck!';
   r.t2=setTimeout(()=>{if(room!==r)return;closeRoom();if(mode!=='play')setMode('play');if(!home)goHome();leaveHome();cancelAI();
     G=fresh(G.lv,v.color,v.color==='b',r.tc);G.opp={n:v.opp,r:v.opp_rating||0};G.net={id:v.id};lowWarned=false;save();render();snd('start');netApply(v);netLoop();},1100);
@@ -2076,7 +2157,8 @@ $('tG').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=ga
 function leaveHome(){home=false;matchView();$('home').hidden=true;document.querySelector('main').hidden=false;scrollTo(0,0);}
 $('hGrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='hCus'){tapCustom();return;}openRoom(+b.dataset.tc);};
 function showCustom(on){$('hForm').hidden=!on;$('hCus').setAttribute('aria-expanded',on);}
-$('hNew').onclick=()=>openRoom();
+$('hNew').onclick=()=>openRoom(null,NETON?'lobby':'');
+$('hFr').onclick=()=>openRoom(null,'friend');
 // playing the computer: level, time and colour together
 function showPc(on){$('hPcF').hidden=!on;$('hPc').setAttribute('aria-expanded',on);}
 $('hPc').onclick=()=>{const on=$('hPcF').hidden;
@@ -2621,6 +2703,11 @@ function start(data){
   // a page refreshed in the middle of a game goes straight back to it
   if(data&&data.mv&&data.mv.length&&!data.home&&!G.over)aiTurn();else goHome();
   initNet().catch(()=>{});
+  if(NETON){ // a friend's link, or the room this player left open
+    const m=/^#join-([0-9a-f-]{36})$/.exec(location.hash),own=lsGet('chess10room');if(m)history.replaceState(null,'',location.pathname);
+    if(m)joinRoom(m[1]);else if(own)joinRoom(own);lobbyLoop();
+    addEventListener('hashchange',()=>{const q=/^#join-([0-9a-f-]{36})$/.exec(location.hash);if(q){history.replaceState(null,'',location.pathname);joinRoom(q[1]);}});
+  }
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
