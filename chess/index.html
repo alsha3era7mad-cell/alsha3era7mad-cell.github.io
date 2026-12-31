@@ -26,7 +26,7 @@
 <style>
 :root{color-scheme:light;--bg:#dfe1e4;--bg2:#ffffff;--card:#ffffff;--line:#cfd2d6;--ink:#24262a;--mute:#5c6067;--lt:#f0dbb2;--dk:#ae7a4e;--acc:#1d6be0;--blue:#1d6be0;--hi:rgba(74,144,245,.5)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
+html,body{margin:0;-webkit-tap-highlight-color:transparent}
 /* no zoom on a double tap; pinch zoom still works */
 html,body,button,select,label{touch-action:manipulation}
 body{background:linear-gradient(180deg,var(--bg2),var(--bg)) fixed,var(--bg);color:var(--ink);font:16px/1.55 Roboto,"IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;min-height:100vh}
@@ -251,8 +251,8 @@ small i{font-style:normal}
 /* match screen: only the board, the two names and the clocks; the rest sits behind the menu button */
 .match header,.match aside,.match #mPlay,.match .banner,.match .approw,.match .playbar,.match .an{display:none}
 #mvl,#mBar{display:none}
-.match{--bw:min(100vw,calc(100svh - 272px))}
-.match.ended{--bw:min(100vw,calc(100svh - 326px))}
+.match{--bw:min(100vw,calc(100svh - 272px - var(--st) - var(--sb)))}
+.match.ended{--bw:min(100vw,calc(100svh - 326px - var(--st) - var(--sb)))}
 .match main{display:block;padding-block:0}
 body.match{padding-bottom:0}
 .match .play{position:relative;width:100%;height:100svh;display:flex;flex-direction:column}
@@ -283,7 +283,7 @@ body.match{padding-bottom:0}
 .endbar button[aria-current]{color:var(--ink);border-bottom-color:var(--blue)}
 #evb{display:none}
 /* analysis: board and bar on top, tabs and moves under it, controls at the bottom */
-.match.anl{--bw:min(100vw - 20px,calc(100svh - 354px))}
+.match.anl{--bw:min(100vw - 20px,calc(100svh - 354px - var(--st) - var(--sb)))}
 .match.anl main{display:block;padding-block:0}
 .match.anl .play{width:100%;height:100svh;display:flex;flex-direction:column}
 .match.anl #mBar,.match.anl #mvl,.match.anl .cp,.match.anl .adv,.match.anl .dot,.match.anl .endbar,.ao{display:none}
@@ -354,6 +354,12 @@ body.match{padding-bottom:0}
 .lb button{background:none;border:0;border-top:1px solid #e4e6e9;border-radius:0;min-height:44px}.lb button:hover{background:#eaf2ff}.lb button:disabled{opacity:1;background:#eaf2ff}.lb span{overflow:hidden;text-overflow:ellipsis}.lb small{color:var(--mute)}.lb svg{width:19px;height:19px;fill:#8a9099;vertical-align:-4px;margin-inline-end:8px}
 #mmL{display:grid;gap:8px;margin-bottom:8px}#mmU{font:400 16px/1.2 Roboto,sans-serif;min-height:46px;width:100%;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}#mmL button{min-height:48px}
 #logo svg{display:none}
+#foot{display:flex;gap:18px;justify-content:center;align-items:center;margin:4px 0 0;font-size:14px}#foot a,#foot button{color:var(--mute);background:none;border:0;padding:10px;font-size:14px;font-weight:400;text-decoration:underline;text-underline-offset:3px}
+/* the status bar of a phone app (0 on the website) */
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+body{padding-top:var(--st)}body::before{content:"";position:fixed;inset:0 0 auto;height:var(--st);background:var(--bg2);z-index:30}
+#acc{top:calc(8px + var(--st))!important}
+.match .play,.match.anl .play{height:calc(100svh - var(--st))!important}
 #daily{display:grid;gap:18px;margin-top:6px}.pf #daily{display:none}#daily h2{margin:0 0 10px;color:var(--ink);font:500 17px/1.2 Roboto,"IBM Plex Sans Arabic",sans-serif}#daily section>div{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .dc{display:grid;gap:2px;padding:0 0 10px;background:var(--card);border-radius:12px;overflow:hidden;text-align:start;justify-items:stretch}.dc:hover{background:#eaf2ff}.dc b{font-weight:500;font-size:15px;padding:8px 12px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dc small{color:var(--mute);font-size:13px;padding:0 12px}
 .mb{position:relative;aspect-ratio:1;overflow:hidden;background:conic-gradient(#ae7a4e 25%,#f0dbb2 0 50%,#ae7a4e 0 75%,#f0dbb2 0) 0 0/25% 25%}.mb .pc,.mb i{position:absolute;top:0;left:0;width:12.5%;height:12.5%}.mb .pc{transition:transform .3s ease}.mb i{background:var(--hi)}
@@ -365,7 +371,7 @@ body.match{padding-bottom:0}
   header{justify-content:flex-start;align-items:center;gap:34px;padding-top:10px;padding-bottom:10px}
   #logo{position:static;width:auto;height:auto;overflow:visible;clip-path:none;display:flex;align-items:center;gap:8px;font-size:28px;font-weight:400}#logo svg{display:block;width:38px;height:38px;fill:none;stroke:var(--ink);stroke-width:4.500;stroke-linejoin:round}
   header .mode{position:static;display:flex;background:none;border:0;padding:0;gap:4px}header .mode i{display:none}header .mode button{font-size:15px;min-height:44px;padding:0 14px}header .mode button:hover,header .mode button[aria-pressed=true]{font-weight:400;color:var(--blue)}
-  .home{max-width:1080px;grid-template-columns:minmax(0,1fr) 320px;gap:18px;padding-top:12px}.pf .hside{display:grid}.home .hside{padding-top:51px;grid-column:2;grid-row:1/3}#daily{grid-column:1}#daily section>div{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .home{max-width:1080px;grid-template-columns:minmax(0,1fr) 320px;gap:18px;padding-top:12px}.pf .hside{display:grid}.home .hside{padding-top:51px;grid-column:2;grid-row:1/4}#daily,#foot{grid-column:1}#daily section>div{grid-template-columns:repeat(4,minmax(0,1fr))}
   .hcol .hgrid button{min-height:96px;font-size:16px}.hcol .hgrid b{font-size:32px}
   .hbtn button{justify-content:flex-start;min-height:56px;padding:0 18px;gap:16px;font-size:17px}.hbtn svg{width:30px;height:30px}
   #hCnt{display:grid;gap:2px;justify-content:start;font-size:15px}
@@ -546,6 +552,7 @@ body.lesson .play{width:min(100%,calc(100vh - 330px),720px)}
   <p id="hCnt" hidden></p>
   </div>
   <div id="daily"></div>
+  <p id="foot"><a href="https://alsha3era7mad-cell.github.io/chess/privacy.html" target="_blank" rel="noopener">Privacy</a><button type="button" id="adPriv" hidden>Ad privacy settings</button></p>
 </section>
 <main class="band">
   <section class="play" aria-label="Chess board">
@@ -1002,9 +1009,10 @@ function applyTheme(){
   document.getElementById('th').innerHTML=THEMES.map((t,i)=>'<button type="button" data-th="'+i+'" aria-pressed="'+(i===theme)+'"><i><b style="background:'+t[1]+'"></b><b style="background:'+t[2]+'"></b><b style="background:'+t[2]+'"></b><b style="background:'+t[1]+'"></b></i>'+t[0]+'</button>').join('');
 }
 const FIG={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘'};
+const APP=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()),SITE='https://alsha3era7mad-cell.github.io/chess/'; // the phone app, and the website its links lead to
 const NAMES=['Total beginner','Beginner','Novice','Learner','Intermediate','Club player','Advanced','Expert','Strong expert','National master','Candidate master','International master','Grandmaster','Super grandmaster','Engine'];
 const ELO=[250,400,550,700,900,1100,1300,1500,1750,2000,2200,2400,2600,2800,3000];
-const MAXLV=15;
+const MAXLV=APP?10:15; // the app has our own engine only
 const DESC=['moves almost at random','sees only direct captures and blunders often','looks two moves ahead and leaves pieces hanging','looks two moves ahead more carefully','calculates capture exchanges to the end','looks three moves ahead','looks four moves ahead with rare slips','searches six moves deep with a strong evaluation','searches up to nine moves deep, about three seconds a move','the strongest built-in setting: searches as deep as it can in up to five and a half seconds a move','Stockfish at reduced skill, about 0.7 seconds a move','Stockfish at higher skill, about 1 second a move','Stockfish near full strength, about 1.5 seconds a move','Stockfish at full strength, about 2 seconds a move','Stockfish at full strength with 4 seconds a move: very hard to beat'];
 // [base seconds, increment seconds, label, description]
 const TC=[[0,0,'∞','No clock'],[60,0,'1+0','1 minute each'],[180,2,'3+2','3 minutes each, plus 2 seconds per move'],[300,0,'5+0','5 minutes each'],[600,0,'10+0','10 minutes each'],[900,10,'15+10','15 minutes each, plus 10 seconds per move'],[1800,0,'30+0','30 minutes each'],[3600,0,'60+0','1 hour each'],[420,3,'Custom',''],
@@ -1320,7 +1328,7 @@ function renderSide(){
   const mine=G.mr?' <small>'+G.mr+(G.over&&G.rd?' <i class="'+(G.rd<0?'dn':'up')+'">'+(G.rd>0?'+':'−')+Math.abs(G.rd)+'</i>':'')+'</small>':'';
   const nm=c=>G.fam?G.fam[c]:G.op?(c==='w'?'White':'Black'):c===G.human?(meName()?esc(meName()):G.opp?'Anonymous':'You')+(G.pz?'':mine):G.opp&&!G.pz?esc(G.opp.n)+(G.opp.n==='Anonymous'?'':' <small>'+(G.net?G.opp.r||'':ELO[G.lv-1])+'</small>'):G.pz?'Defender':'Computer · '+G.lv+' (≈'+ELO[G.lv-1]+')';
   capRow($('pTop'),nm(top),top);capRow($('pBot'),nm(bot),bot);
-  $('lv').innerHTML=NAMES.map((n,i)=>'<button type="button" data-lv="'+(i+1)+'" aria-pressed="'+(G.lv===i+1)+'" aria-label="Level '+(i+1)+': '+n+', rating about '+ELO[i]+'">'+(i+1)+'<i><b style="width:'+((i+1)/MAXLV*100)+'%"></b></i></button>').join('');
+  $('lv').innerHTML=NAMES.slice(0,MAXLV).map((n,i)=>'<button type="button" data-lv="'+(i+1)+'" aria-pressed="'+(G.lv===i+1)+'" aria-label="Level '+(i+1)+': '+n+', rating about '+ELO[i]+'">'+(i+1)+'<i><b style="width:'+((i+1)/MAXLV*100)+'%"></b></i></button>').join('');
   $('lvn').innerHTML='<strong>'+NAMES[G.lv-1]+' · rating ≈ '+ELO[G.lv-1]+'</strong> — '+DESC[G.lv-1]+(G.lv>10?(sfState==='failed'?'. <strong>The Stockfish engine could not load, so the computer plays at level 10 strength.</strong>':sfState==='loading'?'. Loading Stockfish…':'. Powered by Stockfish, the open-source engine (GPL), downloaded the first time you pick levels 11–15.'):'');
   $('tc').innerHTML=TCS.map(i=>'<button type="button" data-tc="'+i+'" aria-pressed="'+(G.tc===i)+'" aria-label="'+TC[i][3]+'">'+TC[i][2]+'</button>').join('');
   $('cGo').setAttribute('aria-pressed',G.tc===CUSTOM);
@@ -1866,10 +1874,45 @@ function renderPz(){
   $('pzHint').textContent=P.hint>=2?'Hint shown':P.hint?'Show the move · watch an ad':'Hint · watch an ad';
   $('pzNote').textContent=P.hint===1?'Hint: move the highlighted piece.':P.hint>1?'Hint: the arrow shows the move.':'Each ad unlocks one hint: first the piece to move, then the whole move.';
 }
-// demo rewarded ad: five seconds, then done() runs
+// AdMob in the app. The unit is empty until the owner's own exists: then Google's test ad plays
+const ADMOB={ios:''},ADMOB_TEST={ios:'ca-app-pub-3940256099942544/1712485313'};
+let ADM=null,adBusy=false;
+const admob=()=>Capacitor.Plugins&&Capacitor.Plugins.AdMob||(Capacitor.registerPlugin?Capacitor.registerPlugin('AdMob'):null);
+async function loadAd(){
+  if(!ADM||ADM.ready)return;if(ADM.load)return ADM.load;
+  ADM.load=admob().prepareRewardVideoAd({adId:ADM.id,isTesting:ADM.test}).then(()=>{ADM.ready=true;},()=>{}).then(()=>{ADM.load=null;});return ADM.load;
+}
+// consent and Apple's tracking question come with the first ad someone asks for, not when the app opens
+async function initAds(){
+  const A=admob(),p=Capacitor.getPlatform(),id=ADMOB[p]||ADMOB_TEST[p];if(ADM||!A||!id)return;
+  try{
+    let c=await A.requestConsentInfo().catch(()=>null);
+    if(c&&c.isConsentFormAvailable&&c.status==='REQUIRED')c=await A.showConsentForm().catch(()=>c);
+    $('adPriv').hidden=!(c&&c.privacyOptionsRequirementStatus==='REQUIRED');
+    if(c&&c.canRequestAds===false)return;
+    if(p==='ios'){const t=await A.trackingAuthorizationStatus().catch(()=>null);if(t&&t.status==='notDetermined')await A.requestTrackingAuthorization().catch(()=>{});}
+    await A.initialize({initializeForTesting:!ADMOB[p]});ADM={id,test:!ADMOB[p],ready:false,load:null};
+  }catch(e){ADM=null;}
+}
+// true when the reward is due: the video was watched, or there was none to show
+async function realAd(){
+  await initAds();if(!ADM)return true;
+  await Promise.race([loadAd(),new Promise(q=>setTimeout(q,12000))]);if(!ADM.ready)return true;
+  const A=admob();ADM.ready=false;let hs=[];
+  const got=await new Promise(async res=>{
+    let won=false,end=false;const fin=v=>{if(!end){end=true;res(v);}};
+    hs=await Promise.all([A.addListener('onRewardedVideoAdReward',()=>{won=true;}),A.addListener('onRewardedVideoAdDismissed',()=>setTimeout(()=>fin(won),150)),A.addListener('onRewardedVideoAdFailedToShow',()=>fin(true))]).catch(()=>[]);
+    A.showRewardVideoAd().then(()=>{won=true;},()=>{if(!won)setTimeout(()=>fin(won),300);});
+    setTimeout(()=>fin(won),180000);
+  });
+  hs.forEach(h=>h.remove&&h.remove());loadAd();return got;
+}
+$('adPriv').onclick=()=>admob().showPrivacyOptionsForm().catch(()=>{});
+// on the website: a five-second demo ad, then done() runs
 function showAd(what,done){
   if(G.ad)return;
   const g=G;
+  if(APP){if(adBusy)return;adBusy=true;showToast('Loading the video…');realAd().then(ok=>{adBusy=false;if(G!==g)return;if(ok)done();else showToast('Watch the whole video to unlock this.');});return;}
   G.ad={t:5,what,timer:setInterval(()=>{
     if(G!==g||!G.ad)return;
     G.ad.t--;
@@ -2027,7 +2070,7 @@ function longRoom(tc,kind,old){
   $('mmT').textContent=TC[tc][2]+' · '+SPN[speedOf(tc)];$('mmP').textContent='Opening your room…';
   const go=v=>{if(room!==r){if(!old)rpc('chess_cancel',{p_id:v.id}).catch(()=>{});return;}
     r.id=v.id;$('mmP').textContent=kind==='friend'?'Send this link to your friend. The game starts when they open it.':'Your game is in the lobby. Waiting for someone to join…';
-    if(kind==='friend'){$('mmU').value=location.origin+location.pathname+'#join-'+v.id;$('mmL').hidden=false;lsSet('chess10room',v.id);}
+    if(kind==='friend'){$('mmU').value=(APP?SITE:location.origin+location.pathname)+'#join-'+v.id;$('mmL').hidden=false;lsSet('chess10room',v.id);}
     const loop=()=>{if(room!==r||r.met)return;rpc('chess_poll',{p_id:r.id}).then(w=>{if(room!==r)return;if(!w){lsSet('chess10room',null);$('mmP').textContent='This room was closed.';$('mmL').hidden=true;$('mmC').textContent='Close';return;}if(w.status==='live')netFound(r,w);else setTimeout(loop,1000);}).catch(()=>setTimeout(loop,2000));};
     setTimeout(loop,700);};
   if(old)go(old);else rpc('chess_open',{p_base:TC[tc][0],p_inc:TC[tc][1],p_kind:kind,p_rating:q?q.v:null}).then(go).catch(()=>{if(room===r)$('mmP').textContent='No connection. Please try again.';});
@@ -2118,7 +2161,7 @@ function openAuth(m){
   if(!$('au').open)$('au').showModal();(up?$('auN'):em?$('auE'):$('auP')).focus();
 }
 function auSay(t,ok){$('auM').textContent=t;$('auM').className=ok?'ok':'';}
-function checkApple(){appleOn=false;fetch(SB+'/auth/v1/settings',{headers:{apikey:SBK}}).then(q=>q.json()).then(d=>{appleOn=!!(d.external&&d.external.apple);if(appleOn&&$('au').open&&(auMode==='in'||auMode==='up')){$('auAp').innerHTML=APL+'Sign in with Apple';$('auAp').hidden=false;}}).catch(()=>{appleOn=null;});}
+function checkApple(){if(APP){appleOn=false;return;}appleOn=false;fetch(SB+'/auth/v1/settings',{headers:{apikey:SBK}}).then(q=>q.json()).then(d=>{appleOn=!!(d.external&&d.external.apple);if(appleOn&&$('au').open&&(auMode==='in'||auMode==='up')){$('auAp').innerHTML=APL+'Sign in with Apple';$('auAp').hidden=false;}}).catch(()=>{appleOn=null;});}
 const AUE={invalid_credentials:'The email or password is not right.',email_not_confirmed:'Open the link in our email first, then sign in here.',user_already_exists:'This email already has an account. Sign in instead.',email_exists:'This email already has an account. Sign in instead.',weak_password:'Choose a longer password, at least 8 characters.',email_address_invalid:'This email address does not look right.',email_address_not_authorized:'We cannot send email to this address yet. Please try again later.',over_email_send_rate_limit:'Too many emails were sent just now. Please try again in an hour.',over_request_rate_limit:'Too many tries. Please wait a few minutes.',same_password:'This is your current password. Choose a different one.',signup_disabled:'New accounts are closed for now.'};
 async function authCall(path,body,method,at){
   let q;try{q=await fetch(SB+'/auth/v1/'+path,{method:method||'POST',headers:{apikey:SBK,'Content-Type':'application/json',...(at?{Authorization:'Bearer '+at}:{})},body:JSON.stringify(body)});}catch(e){throw new Error('No connection. Please try again.');}
@@ -2126,7 +2169,7 @@ async function authCall(path,body,method,at){
 }
 async function signedIn(d,name){if(name&&!ME.name)ME.name=name;setAuth(d);AU.fresh=1;$('au').close();accBtn();await pullMe();}
 $('auF').onsubmit=async e=>{
-  e.preventDefault();const em=$('auE').value.trim(),pw=$('auP').value,nm=$('auN').value.trim().slice(0,24),back='redirect_to='+encodeURIComponent(location.origin+location.pathname),m=auMode;
+  e.preventDefault();const em=$('auE').value.trim(),pw=$('auP').value,nm=$('auN').value.trim().slice(0,24),back='redirect_to='+encodeURIComponent(APP?SITE:location.origin+location.pathname),m=auMode;
   if(m==='up'&&!nm){auSay('Write the name other players will see.');$('auN').focus();return;}
   if(m!=='new'&&!/^\S+@\S+\.\S+$/.test(em)){auSay('Write your email address.');$('auE').focus();return;}
   if(m!=='fg'&&pw.length<(m==='in'?1:8)){auSay(m==='in'?'Write your password.':'Choose a password of at least 8 characters.');$('auP').focus();return;}
@@ -2258,7 +2301,7 @@ $('hFr').onclick=()=>openRoom(null,'friend');
 function showPc(on){$('hPcF').hidden=!on;$('hPc').setAttribute('aria-expanded',on);}
 $('hPc').onclick=()=>{const on=$('hPcF').hidden;
   if(on){showCustom(false);
-    $('hLv').innerHTML=NAMES.map((n,i)=>'<option value="'+(i+1)+'">'+(i+1)+' · '+n+' (≈'+ELO[i]+')</option>').join('');$('hLv').value=G.lv;
+    $('hLv').innerHTML=NAMES.slice(0,MAXLV).map((n,i)=>'<option value="'+(i+1)+'">'+(i+1)+' · '+n+' (≈'+ELO[i]+')</option>').join('');$('hLv').value=G.lv;
     $('hTc').innerHTML=[...TCS,CUSTOM].map(i=>'<option value="'+i+'">'+(i?TC[i][2]:'No clock')+(i===CUSTOM?' (custom)':'')+'</option>').join('');$('hTc').value=G.tc;
     $('hCol').value=G.human;}
   showPc(on);if(on)$('hPcF').scrollIntoView({block:'nearest'});};
