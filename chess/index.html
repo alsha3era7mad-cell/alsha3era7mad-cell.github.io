@@ -207,8 +207,12 @@ body{padding-bottom:168px}
 .ring{position:relative;width:132px;height:132px;margin:0 auto 14px}.ring svg{position:absolute;inset:0;width:100%;height:100%}.ring circle{fill:none;stroke:#d9dde2;stroke-width:6}.ring .go{stroke:var(--blue);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--f,0));transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset 1s linear}
 .ring .kn{inset:28px;width:76px;height:76px;--g:#fff;--ps:var(--blue);animation:hop 1.400s ease-in-out infinite}.found .kn{animation:none}@keyframes hop{50%{transform:translateY(-7px)}}
 @media(prefers-reduced-motion:reduce){.ring .kn{animation:none}.ring .go{transition:none}}
-.au{display:flex;gap:8px}.au button{flex:1;font-size:14px}.au1 p{margin:0 0 12px;color:var(--mute);font-size:15px}.au1 small{color:var(--mute)}
+.au{display:flex;flex-wrap:wrap;gap:8px}#auCh{flex:1 0 100%}.au button{flex:1;font-size:14px}.au1 p{margin:0 0 12px;color:var(--mute);font-size:15px}.au1 small{color:var(--mute)}
 small i{font-style:normal}
+#chD{position:fixed;inset:auto 0 var(--kb,0px);margin:0 auto;width:100%;max-width:560px;height:min(460px,calc(var(--vh,100svh)*.72));border:0;border-radius:18px 18px 0 0;padding:14px 16px calc(10px + var(--sb));background:#fff;color:var(--ink);overflow:hidden}#chD[open]{display:flex;flex-direction:column;gap:8px}#chD::backdrop{background:#14181f40}#chD h2{margin:0;color:var(--ink);font:500 19px/1.2 Roboto,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#chL{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:4px 0}#chL[hidden],#chF[hidden],#chN[hidden]{display:none}#chL p{margin:0;max-width:82%;align-self:flex-start;padding:8px 12px;border-radius:14px;background:#eceef1;font-size:16px;line-height:1.35;overflow-wrap:anywhere}#chL p.me{align-self:flex-end;background:#1d6be0;color:#fff}#chL small{color:var(--mute);font-size:14px}
+#chN{margin:auto 0;padding:10px;text-align:center;color:var(--mute)}#chF{display:flex;gap:8px}#chI{flex:1;min-width:0;min-height:48px;padding:0 14px;border:1px solid #b9bec6;border-radius:12px;background:#fff;color:var(--ink);font:400 16px/1.2 Roboto,"IBM Plex Sans Arabic",sans-serif}#chF button{min-height:48px}
+.chb{display:flex;justify-content:space-between;gap:4px}.chb button{background:none;border:0;color:var(--mute);font-size:14px;min-height:44px;padding:0 8px}.chb button[hidden]{display:none}
 .rp{background:none!important;border:0!important;color:var(--mute)!important;font-size:14px!important;min-height:40px}
 #rpD{width:min(100% - 24px,380px);border:0;border-radius:18px;padding:20px;background:#fff;color:var(--ink)}#rpD::backdrop{background:#14181f8c}#rpD h2{margin:0 0 10px;color:var(--ink);font:500 21px/1.2 Roboto,sans-serif}#rpF{display:grid;gap:8px}#rpF label{display:flex;align-items:center;gap:12px;min-height:44px;font-size:16px}#rpF input{width:20px;height:20px;accent-color:var(--blue)}#rpF button{min-height:48px}
 #acc{position:absolute;top:8px;right:max(4vw,16px);z-index:5;min-height:36px;padding:4px 14px;font-size:14px;background:none;border-color:transparent;color:var(--blue);font-weight:500}#acc.in{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:400;padding:2px 4px}#acc .av{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px}#acc span:last-child{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -270,7 +274,7 @@ body.match{padding-bottom:0}
 .match .frame{width:var(--bw);margin-inline:calc((100% - var(--bw))/2);flex:none}
 .match .co.r{left:auto;right:6%}.match .co.f{right:auto;left:6%}
 .match #mBar{display:grid;grid-template-columns:repeat(5,1fr);flex:none;margin-inline:calc(-1*max(4vw,16px));padding-bottom:env(safe-area-inset-bottom,0px)}
-#mBar button{background:none;border:0;min-height:54px;padding:0;display:grid;place-items:center;color:#4a4e55}#mBar button:disabled{opacity:.35}
+#mBar button{background:none;border:0;min-height:54px;padding:0;display:grid;place-items:center;color:#4a4e55}#mBar button:disabled{opacity:.35}#mBar button[hidden]{display:none}#mBar #mChat{position:relative}#mChat em{position:absolute;top:7px;left:calc(50% + 5px);min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--blue);color:#fff;font:500 12px/18px Roboto,sans-serif;text-align:center}#mChat em[hidden]{display:none}
 #mBar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round;grid-area:1/1}
 #mBar span{grid-area:1/1;visibility:hidden;font-weight:500}#mBar .sure svg{visibility:hidden}#mBar .sure span{visibility:visible;color:var(--blue)}
 .match #resign,.match #undo{display:none}
@@ -513,7 +517,14 @@ body.lesson .play{width:min(100%,calc(100vh - 330px),720px)}
   <button type="button" id="auAp" hidden></button>
   <div class="auL"><button type="button" id="auSw"></button><button type="button" id="auFg">Forgot your password?</button></div>
 </dialog>
-<dialog id="rpD" aria-labelledby="rpH"><h2 id="rpH">Report opponent</h2><form id="rpF"><label><input type="radio" name="why" value="cheat" checked> Using a computer to play</label><label><input type="radio" name="why" value="name"> Offensive name</label><label><input type="radio" name="why" value="other"> Something else</label><button class="pri" type="submit">Send report</button><button type="button" id="rpX">Cancel</button></form></dialog>
+<dialog id="chD" aria-labelledby="chH">
+  <div class="mmh"><h2 id="chH">Chat</h2><button type="button" id="chX" aria-label="Close chat">✕</button></div>
+  <div id="chL" role="log" aria-live="polite" tabindex="0"></div>
+  <p id="chN" role="status" hidden></p>
+  <form id="chF"><input id="chI" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Write a message" aria-label="Write a message"><button class="pri" type="submit">Send</button></form>
+  <div class="chb"><button type="button" id="chT"></button><button type="button" id="chR">Report</button><button type="button" id="chB">Block</button></div>
+</dialog>
+<dialog id="rpD" aria-labelledby="rpH"><h2 id="rpH">Report opponent</h2><form id="rpF"><label><input type="radio" name="why" value="cheat" checked> Using a computer to play</label><label><input type="radio" name="why" value="chat"> Offensive chat</label><label><input type="radio" name="why" value="name"> Offensive name</label><label><input type="radio" name="why" value="other"> Something else</label><button class="pri" type="submit">Send report</button><button type="button" id="rpX">Cancel</button></form></dialog>
 <dialog id="mm" aria-label="Find an opponent">
   <div id="mmA"><div class="mmh"><h2 id="mmH">Choose the time</h2><button type="button" data-m="x" aria-label="Close">✕</button></div>
     <div class="hgrid" id="mmG"></div>
@@ -552,7 +563,7 @@ body.lesson .play{width:min(100%,calc(100vh - 330px),720px)}
   <p id="hCnt" hidden></p>
   </div>
   <div id="daily"></div>
-  <p id="foot"><a href="https://alsha3era7mad-cell.github.io/chess/privacy.html" target="_blank" rel="noopener">Privacy</a><button type="button" id="adPriv" hidden>Ad privacy settings</button></p>
+  <p id="foot"><a href="https://alsha3era7mad-cell.github.io/chess/privacy.html" target="_blank" rel="noopener">Privacy</a><a href="https://alsha3era7mad-cell.github.io/chess/support.html" target="_blank" rel="noopener">Support</a><button type="button" id="adPriv" hidden>Ad privacy settings</button></p>
 </section>
 <main class="band">
   <section class="play" aria-label="Chess board">
@@ -595,6 +606,7 @@ body.lesson .play{width:min(100%,calc(100vh - 330px),720px)}
       <button id="mMenu" type="button" aria-label="Game menu" aria-expanded="false" aria-controls="playBar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       <button id="mFlag" type="button" aria-label="Resign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h8l.6 2H20v9h-6.500l-.6-2H5"/></svg><span>Sure?</span></button>
       <button id="mUndo" type="button" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11H8"/></svg></button>
+      <button id="mChat" type="button" aria-label="Chat" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg><em id="chBadge" hidden></em></button>
       <button id="mPrev" type="button" aria-label="Previous move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button id="mNext" type="button" aria-label="Next move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
@@ -1305,12 +1317,41 @@ function renderPlay(){
   const n=G.hist.length,p=G.look==null?n:G.look,l=$('mvl');
   l.innerHTML=G.an?'':G.hist.map((h,i)=>(i%2?'':'<span>'+(i/2+1)+'.</span>')+'<button type="button" data-g="'+(i+1)+'"'+(p===i+1?' class="cur"':'')+'>'+fig(h.san)+'</button>').join('');
   const c=l.querySelector('.cur');l.scrollLeft=c?c.offsetLeft-l.offsetLeft-l.clientWidth/2+c.offsetWidth/2:0;
-  $('mFlag').disabled=!n||!!G.over;$('mUndo').disabled=!canAn()||!!G.opp;$('mPrev').disabled=p<1;$('mNext').disabled=p>=n;
+  $('mFlag').disabled=!n||!!G.over;$('mUndo').disabled=!canAn()||!!G.opp;$('mUndo').hidden=!!G.opp;$('mChat').hidden=!G.opp;chatBadge();$('mPrev').disabled=p<1;$('mNext').disabled=p>=n;
   if($('mFlag').disabled)$('mFlag').className='';
 }
 function menu(on){document.body.classList.toggle('mopen',on);$('mMenu').setAttribute('aria-expanded',on);}
-function report(){const g=G;$('rpD').showModal();$('rpF').onsubmit=e=>{e.preventDefault();const y=new FormData($('rpF')).get('why')||'cheat';$('rpD').close();rpc('chess_report',{p_id:g.net.id,p_why:y}).then(ok=>{if(!ok){showToast('This report could not be sent.');return;}g.net.rep=1;showToast('Report sent. Thank you.');if(G===g)render();}).catch(()=>showToast('No connection. Please try again.'));};}
+function report(why){const g=G;if(why)$('rpF').elements.why.value=why;$('rpD').showModal();$('rpF').onsubmit=e=>{e.preventDefault();const y=new FormData($('rpF')).get('why')||'cheat';$('rpD').close();rpc('chess_report',{p_id:g.net.id,p_why:y}).then(ok=>{if(!ok){showToast('This report could not be sent.');return;}g.net.rep=1;showToast('Report sent. Thank you.');if(G===g)render();}).catch(()=>showToast('No connection. Please try again.'));};}
 $('rpX').onclick=()=>$('rpD').close();
+/* chat during an online game, for two signed-in players; the server filters it and decides who may write */
+let CH={id:'',n:0,seen:0,st:'',list:[]},chatOn=true;
+const CHT={signin:'Only signed-in players can chat. You can sign in from the home screen after this game.',guest:'Your opponent plays as a guest, and only signed-in players can chat.',me_off:'You turned chat off. Turn it on to write and read messages.',off:'Your opponent turned chat off.',blocked:'You cannot chat with this player.',over:'The game has ended, so the chat is closed.',bot:'You are playing a computer player, so there is no one to chat with.'};
+const chatState=()=>!AU?'signin':!G.net?'bot':CH.id===G.net.id&&CH.st||(G.net.end?'over':'');
+function chatBadge(){const u=G&&G.net&&CH.id===G.net.id&&['on','over'].includes(CH.st)?CH.list.filter(m=>!m.mine&&m.id>CH.seen).length:0;$('chBadge').hidden=!u||$('chD').open;$('chBadge').textContent=u>9?'9+':u;$('mChat').setAttribute('aria-label',u?'Chat, '+u+' new':'Chat');}
+function chatView(v){ // from every answer of the server about the running game
+  const id=G.net.id;if(CH.id!==id)CH={id,n:0,seen:0,st:'',list:[]};
+  const was=CH.st;CH.st=v.chat||'';if((CH.n!==v.chat_n||was!==CH.st)&&['on','over'].includes(CH.st)&&AU&&!CH.busy&&v.chat_n){const c=CH,n=v.chat_n;c.busy=true;
+    rpc('chess_talk',{p_id:id}).then(a=>{c.busy=false;if(CH!==c)return;const more=a.some(m=>!m.mine&&!c.list.some(x=>x.id===m.id));c.list=a;c.n=n;if(more&&!$('chD').open)snd('select');chatDraw();}).catch(()=>{c.busy=false;});}
+  if(was!==CH.st)chatDraw();
+}
+function chatDraw(){
+  chatBadge();if(!$('chD').open||!G)return;const st=chatState(),live=st==='on',L=$('chL'),end=L.scrollHeight-L.scrollTop-L.clientHeight<60,show=live||st==='over';
+  $('chH').textContent=G.opp&&G.net?'Chat with '+G.opp.n:'Chat';
+  const list=show?CH.list:[];L.hidden=!show;L.innerHTML=list.length?list.map(m=>'<p class="'+(m.mine?'me':'')+'" dir="auto">'+esc(m.t)+'</p>').join(''):live?'<small>Say hello. Be kind: messages are filtered and can be reported.</small>':'';
+  if(end||!L.dataset.n||+L.dataset.n!==list.length)L.scrollTop=L.scrollHeight;L.dataset.n=list.length;if(list.length)CH.seen=Math.max(CH.seen,list[list.length-1].id);
+  $('chN').hidden=live;$('chN').textContent=CHT[st]||'Connecting…';$('chF').hidden=!live;
+  $('chT').hidden=!AU;$('chT').textContent=chatOn?'Turn chat off':'Turn chat on';$('chR').hidden=$('chB').hidden=!(AU&&G.net&&['on','over','off','me_off'].includes(st));chatBadge();
+}
+function chatOpen(){menu(false);$('chB').textContent='Block';delete $('chB').dataset.sure;$('chD').showModal();chatDraw();$('chL').scrollTop=$('chL').scrollHeight;if(G.net&&!G.net.end)netLoop();}
+$('mChat').onclick=chatOpen;$('chX').onclick=()=>$('chD').close();$('chD').addEventListener('close',chatBadge);$('chD').addEventListener('pointerdown',e=>{if(e.target===$('chD'))$('chD').close();});
+$('chF').onsubmit=e=>{e.preventDefault();const t=$('chI').value.trim();if(!t||!G.net||CH.send)return;const c=CH;c.send=true;
+  rpc('chess_say',{p_id:G.net.id,p_text:t}).then(v=>{c.send=false;if(CH!==c)return;if(v&&v.ok){$('chI').value='';netPoll();}else if(v&&v.state==='slow')showToast('You are writing too fast. Wait a few seconds.');else if(v){c.st=v.state;chatDraw();}}).catch(()=>{c.send=false;showToast('No connection. Your message was not sent.');});};
+function setChat(on){return rpc('chess_chat_on',{p_on:on}).then(ok=>{if(!ok)throw 0;chatOn=on;if(G&&G.net&&!G.net.end){CH.st=on?'':'me_off';CH.n=-1;netPoll();}chatDraw();}).catch(()=>showToast('No connection. Please try again.'));}
+$('chT').onclick=()=>setChat(!chatOn);
+$('chR').onclick=()=>{$('chD').close();report('chat');};
+$('chB').onclick=()=>{const b=$('chB');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to block';return;}rpc('chess_block',{p_id:G.net.id}).then(ok=>{if(!ok)throw 0;CH.st='blocked';$('chD').close();showToast('Blocked. You will not be paired with this player again.');}).catch(()=>showToast('That did not work. Please try again.'));};
+// keep the sheet above the keyboard of a phone
+if(window.visualViewport){const f=()=>{const w=visualViewport;$('chD').style.setProperty('--kb',Math.max(0,innerHeight-w.height-w.offsetTop)+'px');$('chD').style.setProperty('--vh',w.height+'px');};visualViewport.addEventListener('resize',f);visualViewport.addEventListener('scroll',f);f();}
 function endAct(a){
   if(a==='rep'){report();return;}
   if(a==='rm'&&G.net)openRoom(G.tc);
@@ -1874,8 +1915,8 @@ function renderPz(){
   $('pzHint').textContent=P.hint>=2?'Hint shown':P.hint?'Show the move · watch an ad':'Hint · watch an ad';
   $('pzNote').textContent=P.hint===1?'Hint: move the highlighted piece.':P.hint>1?'Hint: the arrow shows the move.':'Each ad unlocks one hint: first the piece to move, then the whole move.';
 }
-// AdMob in the app. The unit is empty until the owner's own exists: then Google's test ad plays
-const ADMOB={ios:''},ADMOB_TEST={ios:'ca-app-pub-3940256099942544/1712485313'};
+// AdMob in the app: the owner's rewarded unit. With an empty unit Google's test ad plays
+const ADMOB={ios:'ca-app-pub-9662547628552424/6822458289'},ADMOB_TEST={ios:'ca-app-pub-3940256099942544/1712485313'};
 let ADM=null,adBusy=false;
 const admob=()=>Capacitor.Plugins&&Capacitor.Plugins.AdMob||(Capacitor.registerPlugin?Capacitor.registerPlugin('AdMob'):null);
 async function loadAd(){
@@ -2099,7 +2140,7 @@ function netFound(r,v){
     G=fresh(G.lv,v.color,v.color==='b',r.tc);G.opp={n:v.opp,r:v.opp_rating||0};G.net={id:v.id,rated:!!v.rated};lowWarned=false;save();render();snd('start');netApply(v);netLoop();},1100);
 }
 /* a running online game: the server keeps the moves and both clocks */
-function netLoop(){clearTimeout(netT);if(!G||!G.net||G.net.end||mode!=='play'||home)return;netPoll();netT=setTimeout(netLoop,G.over||G.s.turn!==G.human?350:2000);}
+function netLoop(){clearTimeout(netT);if(!G||!G.net||G.net.end||mode!=='play'||home)return;netPoll();netT=setTimeout(netLoop,G.over||G.s.turn!==G.human?350:$('chD').open?700:1500);}
 function netPoll(){if(netBusy||!G.net||G.net.end)return;const g=G;netBusy=true;rpc('chess_poll',{p_id:g.net.id}).then(v=>{netBusy=false;if(G===g)netApply(v);}).catch(()=>{netBusy=false;});}
 let awayMs=0,awayAt=0; // how long the page was out of view since the last move, kept with the game for fair play
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')awayAt=Date.now();else if(awayAt){awayMs+=Date.now()-awayAt;awayAt=0;}});
@@ -2112,6 +2153,7 @@ function netText(){if(G.over&&/^Checkmate/.test(G.over.t))G.over.d=G.over.win?'W
 function netApply(v){
   const g=G;if(!g.net||g.net.end)return;
   if(!v){g.net.end=1;if(!g.over){g.over={t:'Aborted',d:'This game is no longer on the server.',ab:1};g.statted=1;save();render();}return;}
+  chatView(v);
   let moved=false;
   if(v.moves.length<g.hist.length){if(v.status==='live'&&v.moves.length===g.hist.length-1&&g.s.turn!==g.human){if(Date.now()-(g.net.at||0)>1500){g.net.at=Date.now();netSend();}}}
   for(let i=g.hist.length;i<v.moves.length&&!g.over;i++){const u=uciMove(v.moves[i]),m=u&&g.leg.find(x=>x.f===u.f&&x.t===u.t&&x.pr===(u.pr||''));if(!m)break;g.look=null;g.tAt=0;apply(m,v.moves.length-i>1);netText();moved=true;}
@@ -2139,6 +2181,7 @@ async function pullMe(){
   try{const v=await rpc('chess_me',{});if(!v)return;const p=v.profile||{};
     if(p.me&&p.me.n&&p.me.r&&Array.isArray(p.me.h)){ME=p.me;ME.name=v.name;lsSet('chess10me',JSON.stringify(ME));if(Array.isArray(p.games))lsSet('chess10games',JSON.stringify(p.games));}
     else if(!ME.name)ME.name=AU.nm||v.name;
+    chatOn=v.chat!==false;
     if(v.ratings){const pz=ME.r.puzzle;ME.r={...v.ratings};if(pz)ME.r.puzzle=pz;ME.h=ME.h.filter(x=>x[1]==='puzzle').concat(v.log||[]).sort((a,b)=>a[0]-b[0]);lsSet('chess10me',JSON.stringify(ME));}
     const f=AU.fresh;delete AU.fresh;lsSet('chess10auth',JSON.stringify(AU));if(f&&!p.me)pushMe(true);
     if(f)showToast('Signed in as '+ME.name+'.');if(home&&!$('tG').hidden)renderGames();else if(G)render();
@@ -2196,7 +2239,7 @@ async function signOut(gone){
 const APL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.400 12.700c0-2.300 1.900-3.400 2-3.500-1.100-1.600-2.800-1.800-3.400-1.800-1.400-.1-2.800.9-3.500.9s-1.800-.8-3-.8c-1.500 0-3 .9-3.800 2.300-1.600 2.800-.4 7 1.200 9.300.8 1.100 1.700 2.400 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7c1.300 0 2.100-1.100 2.800-2.300.9-1.300 1.300-2.600 1.300-2.600s-2.500-1-2.500-3.800zM14.100 5.900c.6-.8 1.100-1.900 1-2.900-.9 0-2.100.6-2.700 1.400-.6.7-1.100 1.800-1 2.800 1 .1 2.100-.5 2.700-1.300z"/></svg>';
 function signCard(){
   if(!NETON)return'';
-  if(AU)return'<div class="au"><button type="button" id="auOut">Sign out</button><button type="button" id="auDel">Delete account</button></div>';
+  if(AU)return'<div class="au"><button type="button" id="auCh" aria-pressed="'+chatOn+'">Chat in games: '+(chatOn?'on':'off')+'</button><button type="button" id="auOut">Sign out</button><button type="button" id="auDel">Delete account</button></div>';
   return'';
 }
 // ---------- my profile: ratings, history and totals, kept on this device ----------
@@ -2286,6 +2329,7 @@ $('tG').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
   else if(b.id==='pfB'){profAll=false;renderGames();scrollTo(0,0);}
   else if(b.dataset.au)openAuth(b.dataset.au);
   else if(b.id==='auOut')signOut();
+  else if(b.id==='auCh')setChat(!chatOn).then(renderGames);
   else if(b.id==='auDel'){if(b.dataset.sure){rpc('chess_delete_account',{}).then(()=>signOut(true)).catch(()=>showToast('That did not work. Please try again.'));}else{b.dataset.sure=1;b.textContent='Tap again to delete everything';}}
   else if(b.id==='pfE'){const f=$('pfF');f.hidden=!f.hidden;if(!f.hidden){$('pfI').value=ME.name;$('pfI').focus();}}
   else if(b.dataset.r!==undefined){range=+b.dataset.r;$('tG').querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawHist();}});

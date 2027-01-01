@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chessway: Support</title><meta name="description" content="Help with Chessway, and a way to contact us."><link rel="icon" type="image/png" href="icon-192.png">
+<style>body{font:17px/1.65 system-ui,"Segoe UI",Tahoma,sans-serif;max-width:680px;margin:0 auto;padding:28px 18px 60px;background:#fff;color:#1f2329}h1{font-size:30px;font-weight:500;margin:0 0 6px}h2{font-size:21px;font-weight:500;margin:34px 0 10px}a{color:#1d6be0}details{border-bottom:1px solid #dde1e6;padding:12px 0}summary{cursor:pointer;font-weight:500}details p{margin:8px 0 0;color:#454c57}form{display:grid;gap:8px}label{font-size:15px;color:#454c57;margin-top:6px}input,textarea{font:inherit;padding:12px;border:1px solid #9aa2ad;border-radius:9px;color:inherit;background:#fff;width:100%;box-sizing:border-box}textarea{min-height:140px;resize:vertical}button{font:inherit;font-weight:500;min-height:50px;border:0;border-radius:9px;background:#1d6be0;color:#fff;cursor:pointer;margin-top:6px}button:disabled{opacity:.6}:focus-visible{outline:3px solid #1d6be0;outline-offset:2px}#m{min-height:1.6em;margin:0}.trap{position:absolute;left:-9999px}</style></head><body>
+<h1>Chessway support</h1><p>Find a quick answer below, or write to us. <span lang="ar" dir="rtl">بتقدر تكتبلنا بالعربي كمان.</span></p>
+<h2>Write to us</h2>
+<form id="f"><label for="e">Your email, so we can answer</label><input id="e" type="email" autocomplete="email" maxlength="200" required><label for="t">What can we help with?</label><textarea id="t" maxlength="3000" minlength="5" required dir="auto"></textarea><input class="trap" id="w" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Send</button><p id="m" role="status"></p></form>
+<h2>Common questions</h2>
+<details><summary>Do I need an account?</summary><p>No. You can play as a guest. An account gives you a name, ratings, a profile and chat in your online games.</p></details>
+<details><summary>I did not get the email</summary><p>Look in your spam folder and check the address for a typing mistake. If it still does not arrive within an hour, write to us above.</p></details>
+<details><summary>I forgot my password</summary><p>Choose Sign in, then Forgot your password. We send you a link to choose a new one.</p></details>
+<details><summary>How do I turn chat off?</summary><p>Open the chat in a game and choose Turn chat off, or open My profile and press Chat in games.</p></details>
+<details><summary>How do I report or block a player?</summary><p>Open the chat in the game and choose Report or Block. You can also choose Report opponent when the game ends. We look at reports and remove players who cheat or abuse others.</p></details>
+<details><summary>Why did my rating not change?</summary><p>Only games between two signed-in players are rated, and at most five a day against the same player. Games against the computer and games with guests are casual.</p></details>
+<details><summary>How do I delete my account?</summary><p>Open My profile and choose Delete account. Your account, ratings and messages are deleted at once.</p></details>
+<p style="margin-top:34px"><a href="./">Play Chessway</a> · <a href="privacy.html">Privacy policy</a></p>
+<script>
+const f=document.getElementById('f'),m=document.getElementById('m'),K='sb_publishable_1nfLE9w-f6auJO6fEZ1uwg_ADI9YbpS';
+f.onsubmit=async ev=>{ev.preventDefault();if(f.w.value)return;const b=f.querySelector('button');b.disabled=true;m.textContent='Sending…';
+  try{const q=await fetch('https://gtwuapvyqhfyyiatlzib.supabase.co/rest/v1/rpc/chess_support_send',{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_key:null,p_email:f.e.value.trim(),p_body:f.t.value})});
+    if(!q.ok)throw 0;if(await q.json()){m.textContent='Sent. Thank you, we will answer by email.';f.t.value='';}else m.textContent='This could not be sent. Check your email address and write at least a few words, or try again tomorrow.';}
+  catch(e){m.textContent='No connection. Please try again.';}b.disabled=false;};
+</script></body></html>
